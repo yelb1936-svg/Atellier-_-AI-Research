@@ -696,6 +696,40 @@ function votes(){const box=document.getElementById('votes'),B=[...box.querySelec
   B.forEach((b,i)=>b.onclick=()=>{V[i]++;dess();b.classList.remove('saut');void b.offsetWidth;b.classList.add('saut')});document.getElementById('v-zero').onclick=()=>{V=V.map(()=>0);dess()};dess()}
 
 </script><script>
+// Après « Bibliothèque physique » : la classification décimale de Dewey (2 étapes : les 10 classes, puis un exemple d'indice)
+(()=>{
+const st=document.createElement('style');
+st.textContent=`
+.dw-def p{font-size:30px;line-height:1.45}
+.dw-classes{display:grid;grid-template-columns:repeat(10,1fr);gap:12px}
+.dw-cl{position:relative;height:200px;border-radius:12px 12px 6px 6px;background:var(--c);color:#fff;padding:16px 6px 12px;display:flex;flex-direction:column;align-items:center;text-align:center;box-shadow:inset 6px 0 0 #ffffff26,inset -6px 0 0 #0000002e,0 10px 22px #4a250a45;transition:opacity .6s,transform .8s cubic-bezier(.2,1.3,.4,1),filter .6s}
+.dw-cl::before,.dw-cl::after{content:"";position:absolute;left:8px;right:8px;height:3px;background:#ffd48f;opacity:.85}
+.dw-cl::before{top:8px}.dw-cl::after{bottom:8px}
+.dw-cl b{font:italic 900 44px/1 Fraunces,serif;margin:6px 0 12px;color:#ffe6b8}
+.dw-cl span{font:600 18px/1.25 "Fira Sans",sans-serif}
+[data-step="2"] .dw-cl:not(.dw-ici){opacity:.32;filter:saturate(.4)}
+[data-step="2"] .dw-cl.dw-ici{transform:translateY(-14px) scale(1.06);box-shadow:0 0 0 4px #ffd48f,0 16px 30px #4a250a66}
+.dw-chaine{display:flex;align-items:stretch;gap:0}
+.dw-n{flex:1;background:#fffaf0;border:3px solid var(--or);border-radius:14px;padding:10px 12px;text-align:center;font:500 19px/1.25 "Fira Sans",sans-serif;color:#0a1f38;box-shadow:0 8px 18px #4a250a33}
+.dw-n b{display:block;font:italic 900 34px/1.15 Fraunces,serif;color:var(--or)}
+.dw-n.dw-fin{background:var(--nuit);border-color:var(--nuit);color:#fff}.dw-n.dw-fin b{color:#ffd48f}
+.dw-fl{flex:0 0 46px;display:grid;place-items:center;font:900 34px Fraunces,serif;color:var(--brun)}
+.dw-note{font:500 23px/1.35 "Fira Sans",sans-serif;color:#0a1f38;text-align:center}
+.dw-note b{color:var(--or)}`;
+document.head.appendChild(st);
+
+const CL=[['000','Informatique, information, généralités','#5b3a1e'],['100','Philosophie et psychologie','#7a4312'],['200','Religion','#93521a'],['300','Sciences sociales','#cf5200'],['400','Langues','#a8461b'],
+['500','Sciences de la nature et mathématiques','#0c2f4e'],['600','Techniques et sciences appliquées','#174a78'],['700','Arts et loisirs','#0b4fc4'],['800','Littérature','#6d2f08'],['900','Histoire et géographie','#8a5a2b']];
+const CH=[['300','Sciences sociales'],['370','Éducation'],['371','Établissements et activités d’enseignement'],['371.3','Méthodes d’enseignement'],['371.33','Matériel et technologies d’enseignement']];
+
+D.splice(D.findIndex(d=>d[1]=='Bibliothèque physique')+1,0,
+[3,'Classification décimale de Dewey',2,`${cadre}<h1 class="abs" style="left:80px;top:40px;width:1440px;text-align:center;font-size:74px">La classification <em>décimale de Dewey</em></h1>
+<div class="abs boite in dw-def" style="left:80px;top:138px;width:1440px;--d:3;padding:16px 44px"><p class="j"><mark>La classification décimale de Dewey (CDD)</mark>, créée par Melvil Dewey en 1876, est un système de classement qui répartit l’ensemble des savoirs en <span class="verbe" data-e="1"><b class="o">10 grandes classes</b></span>, divisées chacune en 10 divisions puis en 10 sections. Chaque document reçoit un <span class="verbe" data-e="2"><b class="o">indice numérique</b></span> qui fixe sa place sur les rayonnages, du général au particulier.</p></div>
+<div class="abs dw-classes" style="left:80px;top:392px;width:1440px">${CL.map((c,i)=>`<div class="dw-cl${c[0]=='300'?' dw-ici':''}" data-s="1" style="--c:${c[2]};--t:${(i*.09).toFixed(2)}s"><b>${c[0]}</b><span>${c[1]}</span></div>`).join('')}</div>
+<div class="abs dw-chaine" style="left:80px;top:628px;width:1440px">${CH.map((c,i)=>`${i?`<div class="dw-fl" data-s="2" style="--t:${(i*.35-.17).toFixed(2)}s">›</div>`:''}<div class="dw-n${i==CH.length-1?' dw-fin':''}" data-s="2" style="--t:${(i*.35).toFixed(2)}s"><b>${c[0]}</b>${c[1]}</div>`).join('')}</div>
+<div class="abs dw-note" data-s="2" style="left:80px;top:778px;width:1440px;--t:1.8s">Sur le rayon, la cote <b>371.33 MAR</b> associe l’indice Dewey aux trois premières lettres du nom de l’auteur.</div>`]);
+})();
+</script><script>
 // Diapositive 21 : cinq outils de veille simulés. Aucune requête réelle n'est envoyée.
 const OV=[
  {n:'Google Scholar',l:'G',c:'#3367d6',u:'https://scholar.google.com/scholar_alerts',m:'Alerte par requête',e:['Lancer une recherche','Cliquer sur « Créer l’alerte »','Recevoir les nouveaux articles par courriel'],
