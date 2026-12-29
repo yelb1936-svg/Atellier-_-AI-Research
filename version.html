@@ -451,7 +451,7 @@ b.o{color:var(--or)}
 .ot-loupe{position:absolute!important;left:976px;top:556px;width:568px;height:217px;z-index:4;border:4px solid var(--vif);border-radius:18px;background:none;display:flex;align-items:flex-end;justify-content:center;gap:12px;padding:0 0 0;font:700 25px/54px "Fira Sans",sans-serif;color:#0a1f38;cursor:zoom-in;overflow:hidden}
 .ot-loupe::before{content:"";position:absolute;left:0;right:0;bottom:0;height:54px;background:#ffc765f2;z-index:-1}.ot-loupe svg.i{height:54px;width:40px;stroke-width:4}.ot-loupe:hover{border-color:var(--or)}.ot-loupe.cache2{visibility:hidden}
 
-.rp-l{grid-template-columns:330px minmax(0,1fr) 130px 170px 170px}.rp-h button:nth-child(n+3){text-align:center}
+
 .rp-gens{position:absolute!important;left:150px;top:190px;width:1300px;display:grid;grid-template-columns:repeat(7,1fr);gap:16px}.rp-gens span{height:116px;border:3px solid #56a8f5;border-radius:26px;background:#fffffff2;display:grid;place-content:center;color:var(--roi)}.rp-gens .o{color:var(--vif);border-color:#ffc279;background:#fff6e6}.rp-gens svg.i{width:88px;height:74px;stroke-width:3.4}
 .rp-cpt{position:absolute!important;left:150px;top:610px;width:1300px;display:grid;grid-template-columns:1fr 1fr;gap:26px;text-align:center;font:600 34px "Fira Sans",sans-serif;color:var(--roi)}.rp-cpt p{background:#fffffff2;border:3px solid #56a8f5;border-radius:34px;padding:8px}.rp-cpt strong{font-size:76px;line-height:1;vertical-align:-10px;margin-right:12px}.rp-cpt .o{color:#d95f00;border-color:#ffc279}
 </style>
@@ -514,7 +514,7 @@ const etapes=a=>`<div class="etapes">${a.map((t,i)=>`<button data-go="${i+1}">${
 
 // diapositive 3 : les vrais livres de la photo, à vider, entasser, ranger, protéger puis prêter
 // ajoutez un prénom ici : le tri alphabétique est automatique (un livre « emprunté » par prénom dans dos.js)
-const NOMS=['Adam', 'Basma', 'Dina', 'Farid', 'Ghita', 'Ilyas', 'Jad', 'Lina', 'Malak', 'Nour', 'Omar', 'Salma', 'Tarik', 'Yasmine'].sort((a,b)=>a.localeCompare(b,'fr'));
+const NOMS=['Rania','Mohamed','Meryam','Aya','Amine','Abdelaziz','Chahrazad','Hajar','Imane','Kaouthar','Maroua','Zineb','Haddoum','Roba'].sort((a,b)=>a.localeCompare(b,'fr'));
 let pret=0;
 const bulles=[],livres=DOS.map(([x,y,w,h,cache,elu],i)=>{const cx=x+w/2,cy=y+h/2,tx=40+rnd(i)*665,m=1-((tx-372)/372)**2,ty=925-rnd(i+500)*(90+230*m);let st='';
   if(elu){const n=pret++*5%14,X=(n<12?95:279)+(n%4)*184,Y=42+Math.floor(n/4)*204;st=`--ex:${(X-cx).toFixed(0)}px;--ey:${(Y+104-cy).toFixed(0)}px;--n:${n};`;
@@ -831,6 +831,34 @@ function activite(){const $=i=>document.getElementById(i);
   const V=AK.map(()=>null),bt=[...document.querySelectorAll('.ck [data-k]')];bt.forEach(b=>b.onclick=()=>{const k=+b.dataset.k,v=+b.dataset.v;V[k]=V[k]===v?null:v;bt.forEach(x=>{const o=V[+x.dataset.k]===+x.dataset.v;x.classList.toggle('ici',o);x.setAttribute('aria-pressed',o)});
     const n=v=>V.filter(x=>x===v).length;$('ck-r').textContent=V.some(x=>x!==null)?`Classique : ${n(0)}   Égalité : ${n(1)}   IA : ${n(2)}`:'Cliquez pour noter chaque critère'})}
 
+</script><script>
+// Rapport de l'activité en ligne : quatre diapositives placées avant l'axe 3 (version privée, noms réels)
+const RD=[['AKDAD Meryem','M. Azzimani',29,23,6],['JELLAD Chaymae','Mme Jmad',5,5,0],['AZZOUZI Meriem','M. Azzimani',4,3,1],['OUARRIMCHI Sara','M. Azzimani',3,3,0],['MIMOUNI Aya','M. Azzaoui',2,2,0],['HADDOUM Salem','M. Zeroual et Mme El Hebil',2,2,0],['MKADMI Zineb','M. Zeroual et Mme El Hebil',2,2,0],['HAMMOUDI Kawthar','M. Boukare et M. Er-Radi',2,2,0],['RAHMANI Wiam','M. Mimoun Elkhir',2,1,1],['BERKANI Chahrazad','M. Azzaoui',1,1,0],['BAILICH Marwa','M. Benali',1,1,0]];
+const RN=[['EL RHATTAS Hajar','M. Kaddouri'],['SEGHIERI Rania','M. Kaddouri'],['AMRANI Meryem','Mme Benmessaoud'],['BENNASER Roba','Mme Benmessaoud'],['MOUSSA Mohammed','M. Malki et Mme Aberkane'],['BERRFAI Yassmine','M. Malki et Mme Aberkane'],['FADIL Amine','Mme Laanaya et M. Alla'],['HAMIDI Imane','Mme Laanaya et M. Alla'],['ESSOUKALI Abdelaziz','M. Benali'],['EL MARDI Fadoua','Mme Jmad']];
+const somme=k=>RD.reduce((a,r)=>a+r[k],0),nom=n=>{const m=/^((?:[A-ZÀ-Ý-]+ )+)(.+)$/.exec(n);return `<b>${m[1].trim()}</b> ${m[2]}`};
+const G='Rapport de l’activité en ligne';
+const point=(k,svg,t,x)=>`<div class="rp-pt" data-s="${k}">${svg}<div><h2>${t}</h2><p>${x}</p></div></div>`;
+const fic=(x,y,c='#fff')=>`<g transform="translate(${x} ${y})"><rect width="74" height="92" rx="8" fill="${c}" stroke="#0b4fc4" stroke-width="5"/><path d="M14 24h46M14 42h46M14 60h28" stroke="#56a8f5" stroke-width="6" stroke-linecap="round"/></g>`;
+D.unshift(
+[4,G,0,`${fond4}${logos('left:180px;top:22px;width:1240px;gap:70px')}<h1 style="top:206px;font-size:104px;padding:38px 90px 48px;border-radius:140px"><em>Rapport de l’activité</em><br>en ligne</h1>
+<p class="abs in rp-sous" style="top:542px;--d:9">Outils de recherche et techniques de gestion de l’information</p>
+<svg class="abs in" style="left:500px;top:606px;width:600px;height:215px;--d:11" viewBox="0 0 600 230">${R(8,n=>`<g class="doc" style="--n:${n};--x:${n%2?520:20}px;--y:${[10,60,120,30,90,0,140,70][n]}px;--u:275px;--w:70px"><rect width="46" height="58" rx="6" fill="#fff" stroke="${n%3?'#0b4fc4':'#f58a07'}" stroke-width="4"/><path d="M10 18h26M10 30h26M10 42h15" stroke="#7cc6fb" stroke-width="4"/></g>`)}<g fill="#0b4fc4" stroke="#fff" stroke-width="5"><path d="M215 55v110c0 20 38 32 85 32s85-12 85-32V55z"/><ellipse cx="300" cy="55" rx="85" ry="28" fill="#f58a07"/><path d="M215 92c0 20 38 32 85 32s85-12 85-32M215 128c0 20 38 32 85 32s85-12 85-32" fill="none"/></g></svg>`,G],
+
+[4,'Étudiants ayant déposé',1,`${fond4}<h1 style="top:24px;font-size:56px;padding:10px 56px 14px"><em>Étudiants</em> ayant déposé</h1>
+<div class="rp-tab" id="rp-tab"><div class="rp-l rp-h"><button data-tri="0">Étudiant</button><button data-tri="1">Professeur</button><span>Répartition des fiches</span><button data-tri="2">Fiches</button><button data-tri="3">Avec support</button><button data-tri="4">Sans support</button></div>
+${RD.map((r,i)=>`<div class="rp-l rp-r" data-i="${i}" style="--r:${i}"><span>${nom(r[0])}</span><span>${r[1]}</span><span class="rp-b"><i style="--w:${r[3]/29*100}%"></i><i class="o" style="--w:${r[4]/29*100}%"></i></span><strong>${r[2]}</strong><span class="c">${r[3]}</span><span class="c${r[4]?' o':''}">${r[4]}</span></div>`).join('')}
+<div class="rp-l rp-t" data-s="1"><span>Total</span><span></span><span class="rp-b plein"><i style="--w:${somme(3)/somme(2)*100}%"></i><i class="o" style="--w:${somme(4)/somme(2)*100}%"></i></span><strong>${somme(2)}</strong><span class="c">${somme(3)}</span><span class="c">${somme(4)}</span></div></div>`,G],
+
+[4,'Étudiants n’ayant pas déposé',0,`${fond4}<h1 style="top:34px;font-size:58px"><em>Étudiants</em> n’ayant pas déposé</h1><div class="rp-n">${RN.map((r,i)=>`<div class="in" style="--d:${3+i}">${I('gens')}<p>${nom(r[0])}<span>${r[1]}</span></p></div>`).join('')}</div>`,G],
+
+[4,'Points à corriger',3,`${fond4}<h1 style="top:40px;font-size:62px"><em>Points</em> à corriger</h1><div class="rp-pts">
+${point(1,`<svg viewBox="0 0 200 130">${fic(34,18,'#d8eafd')}<g class="rp-dbl">${fic(34,18)}</g></svg>`,'Doublon dans un même bloc','« Emotional, Relational and Digitalisation »<br><em>Meryem Akdad</em> et <em>Sara Ouarrimchi</em>')}
+${point(2,`<svg viewBox="0 0 200 130"><rect x="6" y="8" width="104" height="114" rx="14" fill="none" stroke="#f58a07" stroke-width="5" stroke-dasharray="12 9"/><g class="rp-hors">${fic(20,18)}</g></svg>`,'Fiches enregistrées hors du bloc','<em>Sara Ouarrimchi</em>')}
+${point(3,`<svg viewBox="0 0 200 130"><path d="M16 34h168M16 98h110" stroke="#56a8f5" stroke-width="10" stroke-linecap="round"/><path d="M16 64h92" stroke="#0b4fc4" stroke-width="10" stroke-linecap="round"/><path class="rp-ond" d="M16 80q8-10 16 0t16 0 16 0 16 0 16 0 16 0" fill="none" stroke="#f58a07" stroke-width="6" stroke-linecap="round"/><g class="rp-cray"><path d="M0 0l12-28 46-46 16 16-46 46z" fill="#f58a07" stroke="#0b4fc4" stroke-width="4" stroke-linejoin="round"/></g></svg>`,'Erreurs de saisie dans les titres','<em>Meryem Akdad</em> et <em>Kawthar Hammoudi</em>')}</div>`,G]);
+function rapport(){const t=document.getElementById('rp-tab'),L=[...t.querySelectorAll('.rp-r')];let der=2,sens=1;
+  t.querySelectorAll('[data-tri]').forEach(b=>b.onclick=()=>{const k=+b.dataset.tri;sens=k==der?-sens:1;der=k;
+    const o=RD.map((r,i)=>i).sort((x,y)=>{const a=RD[x][k],c=RD[y][k];return sens*(k<2?a.localeCompare(c,'fr'):c-a)||x-y});
+    o.forEach((i,n)=>L[i].style.setProperty('--r',n));t.querySelectorAll('[data-tri]').forEach(e=>e.classList.toggle('ici',e==b))})}
 </script><script>
 {
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
