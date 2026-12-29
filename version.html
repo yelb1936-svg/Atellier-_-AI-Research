@@ -832,34 +832,6 @@ function activite(){const $=i=>document.getElementById(i);
     const n=v=>V.filter(x=>x===v).length;$('ck-r').textContent=V.some(x=>x!==null)?`Classique : ${n(0)}   Égalité : ${n(1)}   IA : ${n(2)}`:'Cliquez pour noter chaque critère'})}
 
 </script><script>
-// Rapport de l'activité en ligne : version publique, sans aucun nom
-const RD=[["Étudiant 1", "", 29, 23, 6], ["Étudiant 2", "", 5, 5, 0], ["Étudiant 3", "", 4, 3, 1], ["Étudiant 4", "", 3, 3, 0], ["Étudiant 5", "", 2, 2, 0], ["Étudiant 6", "", 2, 2, 0], ["Étudiant 7", "", 2, 2, 0], ["Étudiant 8", "", 2, 2, 0], ["Étudiant 9", "", 2, 1, 1], ["Étudiant 10", "", 1, 1, 0], ["Étudiant 11", "", 1, 1, 0]];
-const somme=k=>RD.reduce((a,r)=>a+r[k],0),nom=n=>`<b>${n}</b>`;
-const G='Rapport de l’activité en ligne';
-const point=(k,svg,t,x)=>`<div class="rp-pt" data-s="${k}">${svg}<div><h2>${t}</h2><p>${x}</p></div></div>`;
-const fic=(x,y,c='#fff')=>`<g transform="translate(${x} ${y})"><rect width="74" height="92" rx="8" fill="${c}" stroke="#0b4fc4" stroke-width="5"/><path d="M14 24h46M14 42h46M14 60h28" stroke="#56a8f5" stroke-width="6" stroke-linecap="round"/></g>`;
-D.unshift(
-[4,G,0,`${fond4}${logos('left:180px;top:22px;width:1240px;gap:70px')}<h1 style="top:206px;font-size:104px;padding:38px 90px 48px;border-radius:140px"><em>Rapport de l’activité</em><br>en ligne</h1>
-<p class="abs in rp-sous" style="top:542px;--d:9">Outils de recherche et techniques de gestion de l’information</p>
-<svg class="abs in" style="left:500px;top:606px;width:600px;height:215px;--d:11" viewBox="0 0 600 230">${R(8,n=>`<g class="doc" style="--n:${n};--x:${n%2?520:20}px;--y:${[10,60,120,30,90,0,140,70][n]}px;--u:275px;--w:70px"><rect width="46" height="58" rx="6" fill="#fff" stroke="${n%3?'#0b4fc4':'#f58a07'}" stroke-width="4"/><path d="M10 18h26M10 30h26M10 42h15" stroke="#7cc6fb" stroke-width="4"/></g>`)}<g fill="#0b4fc4" stroke="#fff" stroke-width="5"><path d="M215 55v110c0 20 38 32 85 32s85-12 85-32V55z"/><ellipse cx="300" cy="55" rx="85" ry="28" fill="#f58a07"/><path d="M215 92c0 20 38 32 85 32s85-12 85-32M215 128c0 20 38 32 85 32s85-12 85-32" fill="none"/></g></svg>`,G],
-
-[4,'Étudiants ayant déposé',1,`${fond4}<h1 style="top:24px;font-size:56px;padding:10px 56px 14px"><em>Étudiants</em> ayant déposé</h1>
-<div class="rp-tab" id="rp-tab"><div class="rp-l rp-h"><span>Étudiant</span><span>Répartition des fiches</span><button data-tri="2">Fiches</button><button data-tri="3">Avec support</button><button data-tri="4">Sans support</button></div>
-${RD.map((r,i)=>`<div class="rp-l rp-r" data-i="${i}" style="--r:${i}"><span>${nom(r[0])}</span><span class="rp-b"><i style="--w:${r[3]/29*100}%"></i><i class="o" style="--w:${r[4]/29*100}%"></i></span><strong>${r[2]}</strong><span class="c">${r[3]}</span><span class="c${r[4]?' o':''}">${r[4]}</span></div>`).join('')}
-<div class="rp-l rp-t" data-s="1"><span>Total</span><span class="rp-b plein"><i style="--w:${somme(3)/somme(2)*100}%"></i><i class="o" style="--w:${somme(4)/somme(2)*100}%"></i></span><strong>${somme(2)}</strong><span class="c">${somme(3)}</span><span class="c">${somme(4)}</span></div></div>`,G],
-
-[4,'Étudiants n’ayant pas déposé',0,`${fond4}<h1 style="top:34px;font-size:58px"><em>Étudiants</em> n’ayant pas déposé</h1><div class="rp-gens">${R(21,i=>`<span class="in${i<11?"":" o"}" style="--d:${3+i*.7}">${I("gens")}</span>`)}</div><div class="rp-cpt in" style="--d:18"><p><strong>11</strong> étudiants ont déposé</p><p class="o"><strong>10</strong> étudiants n’ont pas déposé</p></div>`,G],
-
-[4,'Points à corriger',3,`${fond4}<h1 style="top:40px;font-size:62px"><em>Points</em> à corriger</h1><div class="rp-pts">
-${point(1,`<svg viewBox="0 0 200 130">${fic(34,18,'#d8eafd')}<g class="rp-dbl">${fic(34,18)}</g></svg>`,'Doublon dans un même bloc','« Emotional, Relational and Digitalisation » : la même référence saisie par deux étudiants')}
-${point(2,`<svg viewBox="0 0 200 130"><rect x="6" y="8" width="104" height="114" rx="14" fill="none" stroke="#f58a07" stroke-width="5" stroke-dasharray="12 9"/><g class="rp-hors">${fic(20,18)}</g></svg>`,'Fiches enregistrées hors du bloc','Toujours vérifier le bloc du professeur avant d’enregistrer')}
-${point(3,`<svg viewBox="0 0 200 130"><path d="M16 34h168M16 98h110" stroke="#56a8f5" stroke-width="10" stroke-linecap="round"/><path d="M16 64h92" stroke="#0b4fc4" stroke-width="10" stroke-linecap="round"/><path class="rp-ond" d="M16 80q8-10 16 0t16 0 16 0 16 0 16 0 16 0" fill="none" stroke="#f58a07" stroke-width="6" stroke-linecap="round"/><g class="rp-cray"><path d="M0 0l12-28 46-46 16 16-46 46z" fill="#f58a07" stroke="#0b4fc4" stroke-width="4" stroke-linejoin="round"/></g></svg>`,'Erreurs de saisie dans les titres','Relire le titre et le comparer à celui du document')}</div>`,G]);
-function rapport(){const t=document.getElementById('rp-tab'),L=[...t.querySelectorAll('.rp-r')];let der=2,sens=1;
-  t.querySelectorAll('[data-tri]').forEach(b=>b.onclick=()=>{const k=+b.dataset.tri;sens=k==der?-sens:1;der=k;
-    const o=RD.map((r,i)=>i).sort((x,y)=>{const a=RD[x][k],c=RD[y][k];return sens*(k<2?a.localeCompare(c,'fr'):c-a)||x-y});
-    o.forEach((i,n)=>L[i].style.setProperty('--r',n));t.querySelectorAll('[data-tri]').forEach(e=>e.classList.toggle('ici',e==b))})}
-
-</script><script>
 {
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const scene=$('#scene'),calme=matchMedia('(prefers-reduced-motion:reduce)');
