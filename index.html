@@ -1,0 +1,978 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projet de thèse · état d’avancement · Imane EDDAL</title>
+<meta name="claude:search" content="Présentation animée d’état d’avancement d’un projet de thèse en technologies de l’éducation : problématique, cadre théorique, hypothèses, matrice de recherche, devis longitudinal, questionnaire diagnostique interactif et plan de thèse. Diapositives 16:9 navigables au clavier, avec cartes cliquables, figures agrandissables et aperçu de formulaire dans un téléphone. Charte bleu nuit, brun et orange sur fond photo voilé.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Roboto:wght@400;500&family=Tinos:ital,wght@0,400;0,700;1,400;1,700&display=swap">
+<style>
+:root{--navy:#12286B;--navy2:#2B4C9A;--brown:#7A3412;--bord2:#C2652A;--orange:#E8742A;--ink:#12286B;--body:#161B26;--line:rgba(18,40,107,.13);--bluebg:#E1ECFB;--peach:#FCE8D8;--display:'Alfa Slab One','Rockwell',Georgia,serif;--sans:'Tinos','Times New Roman',Times,serif;color-scheme:light}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html,body{height:100%;overflow:hidden;background:#E6E3E5;font-family:var(--sans);color:var(--ink)}
+#viewport{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+#stage{width:1600px;height:900px;position:relative;flex:none;transform-origin:center;background:#fff;border-radius:6px;overflow:hidden;box-shadow:0 20px 60px rgba(18,40,107,.18)}
+#progress{position:absolute;left:0;top:0;height:5px;z-index:9;background:linear-gradient(90deg,#12286B,#8B4513,#E8742A);transition:width .45s}
+.slide{position:absolute;inset:0;padding:44px 64px 62px;display:none;flex-direction:column;gap:18px;overflow:hidden}
+.slide.active{display:flex}
+.slide>*:not(.bg){position:relative;z-index:1}
+.bg{position:absolute;inset:0;z-index:0;pointer-events:none;background:url(bg.jpg) center/cover no-repeat}
+.bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.84),rgba(255,255,255,.74))}
+.hero .bg{filter:blur(3px);transform:scale(1.03)}
+.hero .bg::after{background:linear-gradient(110deg,rgba(255,255,255,.9) 0%,rgba(255,255,255,.6) 60%,rgba(255,255,255,.3) 100%)}
+p{font-size:19px;line-height:1.45;color:var(--body)}
+b{color:var(--ink)}
+h1,h2{font-family:var(--display);font-weight:400;color:var(--ink);letter-spacing:.01em}
+h2{font-size:36px;line-height:1.1}
+h3{font-family:var(--sans);font-weight:700;font-size:23px;line-height:1.2;color:var(--ink)}
+.eyebrow{font-size:17px;font-weight:700;letter-spacing:.05em;color:var(--brown);text-transform:uppercase}
+.sh{display:flex;align-items:center;gap:20px}
+.foot{position:absolute!important;left:64px;right:64px;bottom:20px;display:flex;justify-content:space-between;font-size:15px;font-weight:700;color:var(--ink)}
+.row{display:flex;align-items:center;gap:14px}
+.col{display:flex;flex-direction:column;gap:12px}
+.ic{width:52px;height:52px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;flex:none;box-shadow:0 6px 14px rgba(18,40,107,.18)}
+.ic svg{width:30px;height:30px;overflow:visible}
+.ic.sm{width:36px;height:36px}.ic.sm svg{width:21px;height:21px}
+.ic.lg{width:70px;height:70px}.ic.lg svg{width:40px;height:40px}
+.nv{background:radial-gradient(circle at 30% 25%,#3460B8,#12286B);--s:#fff;--f:#8FB3F0}
+.bd{background:radial-gradient(circle at 30% 25%,#C2652A,#7A3412);--s:#fff;--f:#F6B98A}
+.lt{background:radial-gradient(circle at 30% 25%,#F2F7FF,#CFE0FA);--s:#12286B;--f:#8FB3F0}
+.ic .p{fill:none;stroke:var(--s);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.ic .f{fill:var(--f);opacity:.9}.ic .d{fill:var(--s)}
+.card{background:rgba(255,255,255,.93);border:1px solid var(--line);border-radius:18px;padding:18px 22px;box-shadow:0 10px 26px rgba(18,40,107,.09);display:flex;flex-direction:column;gap:10px}
+.card.bl{border-left:7px solid var(--navy)}.card.br{border-left:7px solid var(--brown)}.card.or{border-left:7px solid var(--orange)}
+.click{cursor:pointer;transition:transform .22s,box-shadow .22s;font:inherit;text-align:left;color:inherit}
+.click:hover,.click:focus-visible{transform:translateY(-4px);box-shadow:0 16px 32px rgba(18,40,107,.16);outline:none}
+.pill{display:inline-flex;align-items:center;gap:10px;font-size:17px;font-weight:700;padding:6px 16px 6px 6px;border-radius:999px;background:rgba(255,255,255,.94);border:1px solid var(--line);color:var(--ink)}
+.chip{display:inline-block;font-size:14px;font-weight:700;padding:3px 11px;border-radius:999px;background:var(--bluebg);color:var(--navy);white-space:nowrap}
+.chip.o{background:var(--peach);color:var(--brown)}.chip.g{background:#E8EAEE;color:#3B4252}.chip.n{background:var(--navy);color:#fff}
+.quote{border-left:5px solid var(--brown);background:rgba(255,255,255,.92);border-radius:0 16px 16px 0;padding:12px 20px}
+.quote p{font-style:italic}
+.btn{font:700 16px var(--sans);padding:8px 18px;border-radius:999px;border:2px solid var(--navy);background:#fff;color:var(--navy);cursor:pointer}
+.btn:hover,.btn:focus-visible,.btn.on{background:var(--navy);color:#fff;outline:none}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.play .a{animation:up .65s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0)*90ms + 60ms)}
+.play .pop{animation:pop .6s cubic-bezier(.3,1.4,.5,1) both;animation-delay:calc(var(--i,0)*90ms + 80ms)}
+@keyframes up{from{opacity:0;transform:translateY(20px)}}
+@keyframes pop{from{opacity:0;transform:scale(.7)}}
+.tip{display:inline-flex;align-items:center;gap:10px;margin-left:22px;padding:9px 18px 9px 10px;border-radius:999px;background:linear-gradient(135deg,#fff,#FFF4EC);border:2px solid #F3C7A4;box-shadow:0 10px 24px rgba(232,116,42,.22);font-weight:700;font-size:17px;color:var(--brown);position:relative;animation:float 3s ease-in-out infinite;white-space:nowrap}
+.tip::before{content:"";position:absolute;left:-9px;top:50%;width:14px;height:14px;background:#fff;border-left:2px solid #F3C7A4;border-bottom:2px solid #F3C7A4;transform:translateY(-50%) rotate(45deg)}
+.tip .hand{flex:none;width:30px;height:30px;border-radius:50%;background:radial-gradient(circle at 30% 25%,#F0A26A,#C2652A);display:flex;align-items:center;justify-content:center;position:relative}
+.tip .hand svg{width:18px;height:18px}
+.tip .hand::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:2px solid var(--orange);animation:ping 1.8s ease-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes ping{from{opacity:.8;transform:scale(.8)}to{opacity:0;transform:scale(1.6)}}
+@font-face{font-family:"Fraunces";src:url(polices/fraunces-italic.woff2) format("woff2");font-weight:100 900;font-style:italic;font-display:swap}
+h1,h2{font-family:"Fraunces",Georgia,serif!important;font-style:italic!important;font-weight:700!important;font-variation-settings:"SOFT" 100,"WONK" 0;letter-spacing:0!important}
+h2{font-size:40px!important}
+.cov h1{font-size:56px!important;line-height:1.06!important}
+.m{display:inline-block;white-space:nowrap}
+.play .l{display:inline-block;animation:lettre .7s cubic-bezier(.2,1.5,.4,1) both;animation-delay:calc(var(--k)*.025s + .3s)}
+@keyframes lettre{from{opacity:0;transform:translateY(-.6em) rotate(-12deg) scale(.6)}}
+.cadre{position:absolute!important;inset:12px;width:1576px;height:876px;z-index:0!important;fill:none;pointer-events:none}
+.cadre path{stroke:#12286B;stroke-width:2;opacity:.55}.cadre path+path{stroke:#7A3412;stroke-width:1.2;opacity:.6}
+.play .cadre path{stroke-dasharray:5000;animation:trace 3.2s ease-out both}
+@keyframes trace{from{stroke-dashoffset:5000}}
+.play .bg{animation:kb 26s ease-in-out infinite alternate}
+@keyframes kb{from{transform:scale(1.01)}to{transform:scale(1.08) translate(-1%,-1%)}}
+.slide.play{animation:fondu .9s ease both}
+@keyframes fondu{from{opacity:0;transform:scale(1.02)}}
+#poussiere{position:absolute;inset:0;z-index:8;pointer-events:none}
+.lueur{position:absolute!important;border-radius:50%;background:radial-gradient(#ffdf8faa,#f2b26a44 40%,#f2b26a00 70%);animation:lampe 4.5s ease-in-out infinite alternate;pointer-events:none;z-index:0!important}
+@keyframes lampe{0%{opacity:.35}45%{opacity:.8}55%{opacity:.6}100%{opacity:1}}
+.orne{display:flex;align-items:center;gap:16px;color:var(--brown)}
+.orne::before,.orne::after{content:"";height:4px;width:190px;background:var(--brown);clip-path:polygon(0 50%,100% 0,100% 100%)}
+.orne::after{transform:scaleX(-1)}
+.play .orne::before,.play .orne::after{animation:filet 1s .9s backwards}@keyframes filet{from{width:0;opacity:0}}
+.orne svg{width:46px;height:38px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;animation:feuille 5s ease-in-out infinite}
+@keyframes feuille{50%{transform:translateY(-5px) rotate(-4deg)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#bar{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);display:flex;align-items:center;gap:4px;background:rgba(18,40,107,.92);color:#fff;padding:5px 7px;border-radius:999px;z-index:50;font:600 14px var(--sans);opacity:.35;transition:opacity .3s}
+#bar:hover,#bar:focus-within{opacity:1}
+#bar button{background:transparent;border:0;color:#fff;font:inherit;padding:8px 13px;border-radius:999px;cursor:pointer}
+#bar button:hover,#bar button:focus-visible{background:rgba(255,255,255,.16);outline:none}
+#count{min-width:64px;text-align:center;font-variant-numeric:tabular-nums}
+.ov{position:fixed;inset:0;z-index:80;background:rgba(10,20,50,.9);display:none;align-items:center;justify-content:center}
+.ov.on{display:flex}
+.ov .x{position:absolute;top:14px;right:18px;width:46px;height:46px;border-radius:50%;border:0;background:var(--orange);color:#fff;font-size:26px;cursor:pointer;z-index:2}
+#imgLb img{max-width:96vw;max-height:92vh;border-radius:12px;background:#fff}
+#menu .panel{background:#fff;border-radius:22px;padding:26px;width:min(1000px,92vw);max-height:86vh;overflow:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:10px}
+#menu .panel h3{grid-column:1/-1}
+#menu button{text-align:left;border:1px solid var(--line);background:#F3F6FC;border-radius:14px;padding:11px 14px;font:16px var(--sans);color:var(--ink);cursor:pointer;display:flex;gap:10px}
+#menu button:hover,#menu button:focus-visible{border-color:var(--navy);outline:none}
+#menu button b{color:var(--brown);min-width:24px}
+</style>
+</head>
+<body>
+<div id="viewport"><div id="stage">
+<div id="progress"></div><canvas id="poussiere" width="1600" height="900"></canvas>
+
+<!-- 1 · Couverture -->
+<style>
+.band{position:absolute!important;left:64px;right:64px;top:28px;height:104px;border-radius:20px;background:linear-gradient(90deg,#0D1D52,#1B3A80 50%,#0D1D52);display:flex;align-items:center;justify-content:space-between;padding:8px 40px;box-shadow:0 10px 26px rgba(18,40,107,.28)}
+.band img{height:90px;width:auto}
+.cov{margin-top:150px;display:flex;flex-direction:column;gap:20px;max-width:1040px}
+.cov h1{font-size:48px;line-height:1.14}
+.cov .sub{font-size:24px;line-height:1.4;font-style:italic;color:var(--brown)}
+.who p{font-size:22px;line-height:1.45}
+.case{font-size:20px!important;line-height:1.4;display:flex;gap:12px;align-items:baseline;color:var(--ink)!important}
+.case .chip{flex:none;font-size:15px}
+.ring{position:absolute!important;right:70px;top:250px;width:400px;height:400px}
+.ring .node{position:absolute;width:74px;height:74px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--display);font-size:22px;color:#fff;box-shadow:0 8px 18px rgba(18,40,107,.25)}
+.ring svg.r{animation:spin 60s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.ring .ctr{position:absolute;left:140px;top:140px;width:120px;height:120px}
+.ring .ctr svg{width:66px;height:66px}
+</style>
+<section class="slide hero" id="couverture" data-title="Couverture">
+<div class="bg"></div>
+<div class="band a"><img src="logo_ump.png" alt="Université Mohammed Premier, Oujda"><img src="logo_ceduc.png" alt="Laboratoire CEDUC"><img src="logo_flsho.png" alt="Faculté des Lettres et des Sciences Humaines, Oujda"></div>
+<div class="cov">
+<div class="row a" style="--i:1"><span class="ic bd" data-i="grid"></span><p class="eyebrow">Projet de thèse · document d’accompagnement · état d’avancement</p></div>
+<h1 class="a" style="--i:2">Vers une ingénierie pédagogique coévolutive des interactions humain-IAG</h1>
+<div class="orne a" style="--i:3"><svg viewBox="0 0 48 40"><path d="M24 9C18 3 9 3 3 5v28c6-2 15-2 21 4 6-6 15-6 21-4V5c-6-2-15-2-21 4zv28M8 12c4-1 8 0 11 2M8 18c4-1 8 0 11 2M40 12c-4-1-8 0-11 2M40 18c-4-1-8 0-11 2"/></svg></div>
+<p class="sub a" style="--i:3">Conception et mise à l’épreuve d’un dispositif HyFlex mobilisant la régulation cognitive pour développer la pensée critique et la citoyenneté numérique des futurs ingénieurs pédagogiques</p>
+<p class="case a" style="--i:4"><span class="chip n">Cas d’étude</span> les étudiants du Master (première année, 2026-2027) « Ingénierie de la formation, technologies de l’éducation et communication » (IFTEC), Université Mohammed Premier, Oujda</p>
+<div class="row a" style="--i:4;flex-wrap:wrap;gap:10px"><span class="pill"><span class="ic sm nv" data-i="brain"></span>Régulation cognitive</span><span class="pill"><span class="ic sm bd" data-i="search"></span>Pensée critique</span><span class="pill"><span class="ic sm nv" data-i="globe"></span>Citoyenneté numérique</span><span class="pill"><span class="ic sm bd" data-i="cycle"></span>Coévolution du dispositif</span></div>
+<div class="who a" style="--i:5"><p><b>Imane EDDAL</b> · Doctorante chercheuse</p><p>Laboratoire CEDUC · Université Mohammed Premier · FLSH Oujda · Décembre 2026</p></div>
+</div>
+<div class="lueur" style="left:1010px;top:170px;width:560px;height:560px"></div>
+<div class="ring pop" style="--i:3" aria-hidden="true">
+<svg class="r" viewBox="0 0 400 400" width="400" height="400"><defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#12286B"/><stop offset="1" stop-color="#8B4513"/></linearGradient></defs><circle cx="200" cy="200" r="160" fill="none" stroke="url(#rg)" stroke-width="3" stroke-dasharray="10 9"/></svg>
+<svg viewBox="0 0 400 400" width="400" height="400" style="position:absolute;inset:0"><circle cx="200" cy="200" r="86" fill="#fff" opacity=".92"/></svg>
+<span class="node nv" style="left:163px;top:3px">Q1</span><span class="node bd" style="left:315px;top:114px">Q2</span><span class="node nv" style="left:257px;top:292px">Q3</span><span class="node bd" style="left:69px;top:292px">Q4</span><span class="node nv" style="left:11px;top:114px">Q5</span>
+<span class="ic ctr bd" data-i="cycle"></span>
+</div>
+</section>
+
+<!-- 2 · Sommaire -->
+<style>
+.som{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;flex:1}
+.som .card{justify-content:flex-start}
+.som .n{font-family:var(--display);font-size:30px;color:var(--brown)}
+</style>
+<section class="slide" id="sommaire" data-title="Sommaire">
+<div class="bg"></div>
+<div class="sh a"><span class="ic lg nv" data-i="route"></span><div><p class="eyebrow">Parcours de lecture · cliquez sur un bloc</p><h2>Ce document accompagne le manuscrit</h2></div></div>
+<div class="som" id="somGrid"></div>
+<p class="a" style="--i:8;font-size:17px">Touches ← → pour naviguer · M pour le menu des diapositives · F pour le plein écran · les figures et la matrice s’agrandissent au clic</p>
+<div class="foot"><span></span><span>Sommaire</span></div>
+</section>
+
+<!-- 3 · État d’avancement -->
+<style>
+.ebn{font-size:17px!important;font-style:italic;color:var(--brown)!important;margin-top:4px}
+.prog{display:grid;grid-template-columns:1.25fr .75fr;gap:26px;flex:1}
+.prow2{display:grid;grid-template-columns:230px 1fr 110px;align-items:center;gap:16px;padding:8px 0}
+.prow2 .lab{font-weight:700;font-size:19px;color:var(--ink)}
+.prow2 .lab small{display:block;font-weight:400;font-size:15px;color:var(--brown)}
+.track{height:34px;background:#EEF2F9;border-radius:10px;position:relative;overflow:hidden}
+.seg{position:absolute;top:0;bottom:0;left:0;border-radius:10px;background:linear-gradient(90deg,#3460B8,#12286B);transform-origin:left}
+.seg.o{background:linear-gradient(90deg,#F0A26A,#C2652A)}
+.play .seg{animation:grow 1.1s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0)*140ms + 250ms)}
+@keyframes grow{from{transform:scaleX(0)}}
+.prow2 .v{font-weight:700;font-size:19px;text-align:right;font-variant-numeric:tabular-nums}
+.big{font-family:var(--display);font-size:78px;line-height:1;color:var(--navy)}
+.chs{display:flex;flex-wrap:wrap;gap:8px}
+.chs span{font-weight:700;font-size:15px;width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;border:2px solid var(--line);background:#fff;color:#8592A6}
+.chs span.w{background:var(--navy);color:#fff;border-color:var(--navy)}
+.chs span.e{background:var(--peach);color:var(--brown);border-color:#F3C7A4}
+</style>
+<section class="slide" id="avancement" data-title="État d’avancement">
+<div class="bg"></div>
+<div class="sh a"><span class="ic lg bd" data-i="chart"></span><div><p class="eyebrow">Onglet « Rédaction » · 30 décembre 2026</p><h2>Trois blocs en première ébauche, dont la Partie III</h2><p class="ebn">Première ébauche, élaborée sur la base des lectures effectuées, des échanges et des recommandations</p></div></div>
+<div class="prog">
+<div class="card a" style="--i:1;gap:4px">
+<h3>Mots par chapitre · première ébauche</h3>
+<div id="bars"></div>
+<p style="font-size:16px;margin-top:6px">Les chapitres 2, 3 et 5 sont planifiés (titres des sections arrêtés) ; ils sont prévus à 7 000–9 000 mots chacun pour rééquilibrer la Partie I.</p>
+</div>
+<div class="col">
+<div class="card a" style="--i:2;align-items:flex-start"><p class="eyebrow">Total de la première ébauche</p><p class="big"><span data-count="42800">0</span></p><p>mots, dont 17 600 pour la méthodologie (chap. 11 à 15)</p></div>
+<div class="card a" style="--i:3"><p class="eyebrow">Les 25 chapitres</p><div class="chs" id="chs"></div><div class="row" style="gap:16px;flex-wrap:wrap"><span class="chip n">première ébauche</span><span class="chip o">matériaux en place</span><span class="chip g">plan</span></div></div>
+<div class="card or a" style="--i:4"><p><b>Aussi prêts :</b> questionnaire diagnostique en ligne (15 questions), note d’information et consentement, descriptif du module ITE, bibliographie (188 références).</p></div>
+</div>
+</div>
+<div class="foot"><span></span><span>État d’avancement</span></div>
+</section>
+
+<!-- 4 · Problématique -->
+<style>
+.words span{display:inline-block;white-space:pre}
+.play .words span{animation:wordin .5s ease-out both;animation-delay:calc(var(--w)*40ms + 200ms)}
+@keyframes wordin{from{opacity:0;transform:translateY(14px);filter:blur(4px)}}
+.lv{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.lq{display:flex;flex-direction:column;gap:6px;align-items:flex-start;text-align:left;font:inherit;color:inherit;cursor:pointer;background:rgba(255,255,255,.95);border:1px solid var(--line);border-left:7px solid var(--navy);border-radius:18px;padding:14px 18px;box-shadow:0 10px 24px rgba(18,40,107,.1);transition:transform .25s,box-shadow .25s,background .25s}
+.lq:nth-child(even){border-left-color:var(--brown)}
+.lq:hover,.lq:focus-visible{transform:translateY(-6px);outline:none;box-shadow:0 18px 34px rgba(18,40,107,.2);background:#fff}
+.lq .qn{font-family:var(--display);font-size:34px;line-height:1;color:var(--brown)}
+.lq p{font-size:17px}
+.lq .go{margin-top:auto;font-size:14.5px;font-weight:700;color:var(--navy);display:flex;align-items:center;gap:6px}
+.lq .go::after{content:"⤢";font-size:16px;transition:transform .2s}.lq:hover .go::after{transform:scale(1.3)}
+.qx{position:absolute!important;inset:24px 34px 34px;z-index:30!important;background:#fff;border-radius:24px;border-top:7px solid var(--brown);box-shadow:0 30px 80px rgba(13,29,82,.4);padding:20px 28px 22px;display:none;flex-direction:column;gap:12px;overflow:auto}
+.qx.on{display:flex;animation:zoomin .45s cubic-bezier(.2,.9,.25,1.1) both}
+@keyframes zoomin{from{opacity:0;transform:scale(.55)}}
+.qxv{position:absolute!important;inset:0;z-index:29!important;background:rgba(13,29,82,.28);display:none}
+.qxv.on{display:block}
+.qx .qhd{display:flex;gap:16px;align-items:flex-start;padding-right:60px}
+.qx .qhd .qn{font-family:var(--display);font-size:46px;line-height:1;color:var(--brown)}
+.qx .qhd p{font-size:22px;line-height:1.38;color:var(--ink);font-weight:700}
+.qx .qhd small{display:block;font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:var(--brown);margin-bottom:4px}
+.qx .qp{gap:14px;flex:1;padding-bottom:44px}
+.qx .hcard p{font-size:25px}
+.qx .vbx li{font-size:20px}.qx .vbx .vt{font-size:16px}
+.qx .sub .card p{font-size:19.5px;line-height:1.4}.qx .sub .card{padding:14px 18px}
+.qx .chs2 .chip{font-size:16px;padding:4px 12px}.qx .mods{font-size:19px}.qx .insm .vt{font-size:15px}
+.qxn{position:absolute;bottom:14px;right:22px;display:flex;gap:8px}
+</style>
+<section class="slide hero" id="problematique" data-title="Problématique" style="justify-content:center;gap:30px">
+<div class="bg"></div>
+<div class="row a"><span class="ic lg bd" data-i="target"></span><p class="eyebrow">Problématique (11.2.1)</p><span class="tip pop" style="--i:6"><span class="hand"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V10m0-.5V8a1.5 1.5 0 0 1 3 0v2m0 0a1.5 1.5 0 0 1 3 0v4a6 6 0 0 1-6 6h-1a6 6 0 0 1-5-2.7L4.5 14a1.5 1.5 0 0 1 2.5-1.6L9 15"/></svg></span>Cliquez sur une question pour ouvrir son hypothèse</span></div>
+<h2 class="words" id="probW" style="font-size:44px;line-height:1.24;max-width:1420px">« Comment une ingénierie pédagogique coévolutive des interactions humain-IAG, articulant la régulation du dispositif HyFlex et la régulation cognitive des futurs ingénieurs pédagogiques, peut-elle soutenir le développement de leur pensée critique et de leur citoyenneté numérique ? »</h2>
+<div class="lv" id="lvG"></div>
+<div class="qxv" id="qxv"></div><div class="qx" id="qx" role="dialog" aria-label="Hypothèse"><button class="pmx" type="button" aria-label="Fermer" id="qxx">×</button><div class="qhd" id="qxh"></div><div class="qp" id="qxb"></div><div class="qxn"><button class="btn" type="button" id="qxp">‹ Question précédente</button><button class="btn" type="button" id="qxs">Question suivante ›</button></div></div>
+</section>
+
+<!-- 13 · Définition coévolutive -->
+<style>
+.fonds{display:flex;flex-direction:column;gap:6px;border-top:1px dashed var(--line);padding-top:10px}
+.fonds .fl{font-size:14px!important;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--brown)}
+.fr2{display:grid;grid-template-columns:96px 1fr;gap:10px;align-items:baseline}
+.fr2 .chip{text-align:center}
+.fr2 p{font-size:17px!important;line-height:1.35!important}
+.defw{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center}
+.defc{position:relative;background:rgba(255,255,255,.95);border:1px solid var(--line);border-left:8px solid var(--navy);border-radius:22px;padding:28px 32px 24px 50px;box-shadow:0 14px 34px rgba(18,40,107,.12);display:flex;flex-direction:column;gap:14px}
+.defc p{font-size:21px;line-height:1.5}
+.dq{position:absolute;left:14px;top:4px;font-family:var(--display);font-size:62px;color:var(--orange);line-height:1}
+#loop text{font-family:Tinos,serif}
+#loop .orb{animation:orb 8s linear infinite;transform-origin:300px 250px}
+#loop .orb2{animation:orb 8s linear infinite reverse;transform-origin:300px 250px}
+@keyframes orb{to{transform:rotate(360deg)}}
+</style>
+<section class="slide" id="coevolution" data-title="Ingénierie pédagogique coévolutive">
+<div class="bg"></div>
+<div class="sh a"><span class="ic lg bd" data-i="cycle"></span><div><p class="eyebrow">Contribution conceptuelle · définition de travail, appelée à être affinée par les résultats</p><h2>L’ingénierie pédagogique coévolutive</h2></div></div>
+<div class="defw">
+<div class="defc a" style="--i:1"><span class="dq">«</span><p>Une <b>démarche de conception et de régulation récursives</b> des environnements d’apprentissage, fondée sur l’investigation des <b>interdépendances diachroniques</b> entre les transformations du dispositif et les dynamiques de développement des apprenants.</p><p>Elle repose sur une <b>double régulation</b> : les connaissances produites sur les processus étudiés deviennent des <b>ressources de reconception</b>, et les configurations successives du dispositif offrent de <b>nouvelles conditions</b> de mobilisation de ces processus.</p>
+<div class="fonds"><p class="fl">Fondements</p>
+<div class="fr2"><span class="chip">Conceptuel</span><p><b>Rabardel (1995)</b> · genèse instrumentale : l’activité et les artefacts se transforment conjointement</p></div>
+<div class="fr2"><span class="chip">Conceptuel</span><p><b>Béguin (2003)</b> · la conception comme apprentissage mutuel entre concepteurs et usagers</p></div>
+<div class="fr2"><span class="chip o">Ingénierie</span><p><b>Quintin et Depover (2003)</b> · méthodologie incrémentielle : la conception se poursuit au cours de la mise en œuvre</p></div></div></div>
+<div class="pop" style="--i:2">
+<svg id="loop" viewBox="0 0 600 500" width="100%" role="img" aria-label="Double régulation : la reconception du dispositif HyFlex et la régulation cognitive des étudiants s’alimentent mutuellement au fil des six séquences et des cinq transitions.">
+<ellipse cx="300" cy="250" rx="250" ry="190" fill="none" stroke="#C9D6EE" stroke-width="2" stroke-dasharray="8 8"/>
+<path d="M120 170 C 200 60, 400 60, 480 170" fill="none" stroke="#12286B" stroke-width="5" marker-end="url(#ma)"/>
+<path d="M480 330 C 400 440, 200 440, 120 330" fill="none" stroke="#C2652A" stroke-width="5" marker-end="url(#mb)"/>
+<defs><marker id="ma" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#12286B"/></marker><marker id="mb" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#C2652A"/></marker></defs>
+<rect x="20" y="190" width="200" height="120" rx="20" fill="#12286B"/><text x="120" y="232" fill="#fff" font-size="21" font-weight="700" text-anchor="middle">Régulation</text><text x="120" y="258" fill="#fff" font-size="21" font-weight="700" text-anchor="middle">cognitive</text><text x="120" y="284" fill="#CFE0FA" font-size="16" text-anchor="middle">des étudiants</text>
+<rect x="380" y="190" width="200" height="120" rx="20" fill="#7A3412"/><text x="480" y="232" fill="#fff" font-size="21" font-weight="700" text-anchor="middle">Reconception</text><text x="480" y="258" fill="#fff" font-size="21" font-weight="700" text-anchor="middle">du dispositif</text><text x="480" y="284" fill="#F6D2B5" font-size="16" text-anchor="middle">HyFlex</text>
+<text x="300" y="70" fill="#12286B" font-size="18" font-weight="700" text-anchor="middle">traces de régulation → décisions (H5.1)</text>
+<text x="300" y="448" fill="#7A3412" font-size="18" font-weight="700" text-anchor="middle">nouvelles conditions → réinvestissement (H5.2)</text>
+<g><circle cx="300" cy="250" r="46" fill="#fff" stroke="#E8742A" stroke-width="3"/><text x="300" y="246" fill="#12286B" font-size="17" font-weight="700" text-anchor="middle">F₁ → F₆</text><text x="300" y="268" fill="#7A3412" font-size="15" text-anchor="middle">F₁′ … F₅′</text></g>
+<g class="orb"><circle cx="300" cy="60" r="9" fill="#E8742A"/></g><g class="orb2"><circle cx="300" cy="440" r="9" fill="#12286B"/></g>
+</svg>
+</div>
+</div>
+<div class="foot"><span></span><span>Définition de travail</span></div>
+</section>
+
+<!-- 5 · Chaîne théorique -->
+<style>
+.chain{display:flex;align-items:center;position:relative;padding:46px 0 4px}
+.chain .lk{flex:1;height:4px;background:linear-gradient(90deg,#9DB7E8,#F3C7A4);position:relative;min-width:24px;margin:0 -4px}
+.chain .lk::after{content:"";position:absolute;top:-5px;left:0;width:14px;height:14px;border-radius:50%;background:var(--orange);box-shadow:0 0 0 4px rgba(232,116,42,.2);animation:travel 1.8s linear infinite}
+@keyframes travel{to{left:calc(100% - 14px)}}
+.cn{width:176px;flex:none;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;cursor:pointer;background:none;border:0;font:inherit;color:inherit;padding:6px;border-radius:18px;transition:transform .25s}
+.cn:hover,.cn:focus-visible{transform:translateY(-4px);outline:none}
+.cn .vb{font-family:var(--display);font-size:24px;color:var(--ink)}
+.cn .wh{font-size:15px;font-weight:700;color:var(--brown)}
+.cn.on .ic{outline:4px solid var(--orange);outline-offset:4px;transform:scale(1.1)}
+.noyau{position:absolute;top:0;height:36px;border:3px solid var(--brown);border-bottom:0;border-radius:14px 14px 0 0;display:flex;justify-content:center}
+.noyau span{background:#fff;padding:0 12px;margin-top:-13px;height:24px;font-size:14px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--brown)}
+#cadre{justify-content:space-around;padding-bottom:80px}
+#chainD{padding:22px 26px}
+#chainD h3{font-size:26px}
+#chainD .cols{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}
+#chainD p{font-size:21px;line-height:1.5}
+</style>
+<section class="slide" id="cadre" data-title="Architecture théorique">
+<div class="bg"></div>
+<div class="sh a"><span class="ic lg nv" data-i="link"></span><div><p class="eyebrow">Cadre théorique · six modèles articulés</p><h2>Six verbes, six modèles, un noyau explicatif</h2></div><span class="tip pop" style="--i:2"><span class="hand"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V10m0-.5V8a1.5 1.5 0 0 1 3 0v2m0 0a1.5 1.5 0 0 1 3 0v4a6 6 0 0 1-6 6h-1a6 6 0 0 1-5-2.7L4.5 14a1.5 1.5 0 0 1 2.5-1.6L9 15"/></svg></span>Cliquez sur les cercles pour explorer chaque étape</span></div>
+<div class="chain a" style="--i:1" id="chain"><div class="noyau" id="noyau"><span>Noyau explicatif</span></div></div>
+<div class="card a" style="--i:3" id="chainD"></div>
+<div class="quote a" style="--i:4"><p>La régulation occupe une place centrale, sans que les relations entre confrontation, régulation, pensée critique et citoyenneté numérique soient présumées automatiques : elles sont examinées comme des associations.</p></div>
+<div class="foot"><span></span><span>Architecture théorique</span></div>
+</section>
+
+<!-- 6 · Chapitre 4 : deux finalités -->
+<style>
+#finalites{gap:14px;padding-bottom:84px}
+.fin{display:grid;grid-template-columns:1.12fr .88fr;gap:20px;flex:1;min-height:0}
+.fin>.card{padding:16px 22px;gap:10px}
+.fin .intro{font-size:17px;line-height:1.4}
+.fbody{display:grid;grid-template-columns:380px 1fr;gap:18px;align-items:center;flex:1;min-height:0}
+.wheelc{position:relative;width:380px;height:380px;margin:auto}
+.wheelc svg.rg{position:absolute;inset:0;width:100%;height:100%}
+.wheelc svg.rg circle{fill:none;stroke:#C9D6EE;stroke-width:2;stroke-dasharray:6 6;transform-origin:center;animation:spin 50s linear infinite}
+.hub{position:absolute;left:50%;top:50%;width:136px;height:136px;margin:-68px 0 0 -68px;border-radius:50%;background:radial-gradient(circle at 30% 25%,#3460B8,#12286B);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;box-shadow:0 10px 26px rgba(18,40,107,.3)}
+.hub b{color:#fff;font-size:16px;line-height:1.15}.hub small{font-size:12.5px;color:#CFE0FA;margin-top:4px}
+.sk{position:absolute;width:106px;height:106px;margin:-53px 0 0 -53px;border-radius:50%;background:#fff;border:2px solid #B7C9EC;color:var(--navy);font:700 15.5px var(--sans);display:flex;align-items:center;justify-content:center;text-align:center;padding:6px;cursor:pointer;box-shadow:0 8px 18px rgba(18,40,107,.12);transition:transform .25s,background .25s,color .25s}
+.sk:hover,.sk:focus-visible{transform:scale(1.1);outline:none}
+.sk.apart{border:2px dashed #E3A574;color:var(--brown);background:#FFF8F2}
+.sk.on{background:var(--navy);color:#fff;border-color:var(--orange);box-shadow:0 0 0 5px rgba(232,116,42,.25),0 10px 22px rgba(18,40,107,.25);transform:scale(1.08)}
+.sk.apart.on{background:var(--brown)}
+.detail{background:linear-gradient(160deg,#F5F8FE,#fff);border:1px solid var(--line);border-left:5px solid var(--navy);border-radius:16px;padding:16px 18px;display:flex;flex-direction:column;gap:8px;min-height:190px}
+.detail.o{border-left-color:var(--brown);background:linear-gradient(160deg,#FFF6EF,#fff)}
+.detail .dt{font-family:var(--display);font-size:24px;color:var(--ink);line-height:1.1}
+.detail p{font-size:17.5px;line-height:1.45}
+.detail .ex{font-size:16px;color:var(--brown);font-style:italic}
+.detail.in>*{animation:up .45s cubic-bezier(.2,.8,.2,1) both}.detail.in>*:nth-child(2){animation-delay:.07s}.detail.in>*:nth-child(3){animation-delay:.14s}
+.quad{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cat{border-radius:16px;padding:12px;display:flex;flex-direction:column;align-items:flex-start;gap:6px;cursor:pointer;font:inherit;text-align:left;transition:transform .2s,box-shadow .2s;min-height:104px}
+.cat:hover,.cat:focus-visible{transform:translateY(-4px);outline:none}
+.cat b{font-size:17px;line-height:1.2}
+.cat.keep{background:linear-gradient(145deg,#FCE8D8,#fff);border:2px solid #E3A574;color:var(--brown);box-shadow:0 8px 20px rgba(194,101,42,.18)}
+.cat.keep b{color:var(--brown)}
+.cat.drop{background:#F6F7FA;border:2px dashed #C3CAD8;color:#6B7385}
+.cat.drop b{color:#5A6478}
+.cat.on{outline:3px solid var(--orange);outline-offset:2px}
+.cat .st2{font-size:12.5px;font-weight:700;padding:2px 10px;border-radius:999px;background:var(--brown);color:#fff}
+.cat.drop .st2{background:#C3CAD8;color:#3B4252}
+.bridge{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:14px;background:rgba(255,255,255,.95);border:1px solid var(--line);border-radius:16px;padding:10px 20px;box-shadow:0 8px 20px rgba(18,40,107,.08)}
+.bridge p{font-size:17px}
+.bridge .mid{font-family:var(--display);font-size:18px;color:var(--orange);display:flex;align-items:center;gap:8px}
+.bridge .mid svg{width:70px;height:20px}.bridge .mid path{stroke:var(--orange);stroke-width:3;fill:none;stroke-dasharray:7 5;animation:dash 1.2s linear infinite}
+</style>
+<section class="slide" id="finalites" data-title="Chapitre 4 · deux finalités">
+<div class="bg"></div>
+<div class="sh a"><span class="ic lg bd" data-i="search"></span><div><p class="eyebrow">Chapitre 4 · rédigé</p><h2>Deux finalités : juger et répondre de son jugement</h2></div><span class="tip pop" style="--i:2"><span class="hand"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V10m0-.5V8a1.5 1.5 0 0 1 3 0v2m0 0a1.5 1.5 0 0 1 3 0v4a6 6 0 0 1-6 6h-1a6 6 0 0 1-5-2.7L4.5 14a1.5 1.5 0 0 1 2.5-1.6L9 15"/></svg></span>Cliquez sur les compétences et les catégories</span></div>
+<div class="fin">
+<div class="card bl a" style="--i:1">
+<div class="row"><span class="ic nv" data-i="search"></span><div><p class="eyebrow" style="font-size:15px">Pensée critique · référence retenue</p><h3>Le rapport Delphi (Facione, 1990)</h3></div></div>
+<p class="intro">Un jugement intentionnel et autorégulé, associant des <b>compétences</b> et des <b>dispositions</b>, adossé à une conception évaluativiste de la connaissance (Kuhn, 1999).</p>
+<div class="fbody"><div class="wheelc pop" style="--i:3" id="fac"><svg class="rg" viewBox="0 0 380 380"><circle cx="190" cy="190" r="136"/></svg><div class="hub"><b>Jugement<br>critique</b><small>6 compétences</small></div></div>
+<div class="detail" id="facD"></div></div>
+</div>
+<div class="card br a" style="--i:2">
+<div class="row"><span class="ic bd" data-i="globe"></span><div><p class="eyebrow" style="font-size:15px">Citoyenneté numérique · délimitation</p><h3>Choi (2016) : deux dimensions sur quatre</h3></div></div>
+<p class="intro">Retenues : celles que les interactions humain-IAG sollicitent le plus directement et que le module peut développer.</p>
+<div class="quad" id="choi"></div>
+<div class="detail o" id="choiD" style="min-height:150px;flex:1"></div>
+</div>
+</div>
+<div class="bridge a" style="--i:4"><p><b>Juger</b> · tâches de performance parallèles à T₀ et Tf (H3)</p><span class="mid">H3<svg viewBox="0 0 70 20"><path d="M3 10h64"/></svg>H4</span><p style="text-align:right"><b>Répondre de son jugement</b> · instrument adapté de Choi et al. (2017) (H4)</p></div>
+<div class="foot"><span></span><span>Chapitre 4 · Facione et Choi</span></div>
+</section>
+
+<!-- 7 · Proposition centrale -->
+<style>
+.dep{display:grid;grid-template-columns:1fr 150px 1fr;gap:0;align-items:center}
+.dep .card{min-height:150px;justify-content:center}
+.arr{display:flex;flex-direction:column;align-items:center;gap:6px}
+.arr svg{width:130px;height:34px}
+.arr path{stroke:var(--orange);stroke-width:3.5;fill:none;stroke-dasharray:9 7;animation:dash 1.2s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-32}}
+.arr span{font-weight:700;font-size:15px;color:var(--brown)}
+</style>
+<section class="slide" id="proposition" data-title="D’usager à concepteur">
+<div class="bg"></div>
+<div class="sh a"><span class="ic lg nv" data-i="users"></span><div><p class="eyebrow">Chapitre 4 · 4.4.2 · proposition théorique centrale</p><h2>D’une responsabilité d’usager à une responsabilité de concepteur</h2></div></div>
+<div class="col" style="flex:1;justify-content:center;gap:22px">
+<div class="dep a" style="--i:1">
+<div class="card bl"><p class="eyebrow" style="font-size:15px">Posture métacognitive</p><p>« Que fait l’outil <b>à ma place</b> ? » · examiner les opérations confiées à l’IAG</p></div>
+<div class="arr"><svg viewBox="0 0 130 34"><path d="M4 17h112M106 7l12 10-12 10"/></svg><span>H4.1</span></div>
+<div class="card br"><p class="eyebrow" style="font-size:15px">Résistance critique</p><p>« Que fait l’outil <b>aux contenus, aux savoirs, aux pratiques</b> ? » · normes et intérêts inscrits</p></div>
+</div>
+<div class="dep a" style="--i:3">
+<div class="card bl"><p class="eyebrow" style="font-size:15px">Posture éthique</p><p>Responsabilité <b>dans ses propres usages</b> : reconnaître la contribution de l’IAG</p></div>
+<div class="arr"><svg viewBox="0 0 130 34"><path d="M4 17h112M106 7l12 10-12 10"/></svg><span>H4.2</span></div>
+<div class="card br"><p class="eyebrow" style="font-size:15px">Éthique numérique</p><p>Responsabilité <b>envers les apprenants</b> pour lesquels on conçoit : droits, équité, données</p></div>
+</div>
+<div class="quote a" style="--i:5"><p>Le futur ingénieur pédagogique est appelé à passer d’une responsabilité d’usager à une responsabilité de concepteur : ses choix deviennent des choix de conception qui orienteront l’activité d’autres apprenants. L’association entre ces évolutions est examinée empiriquement, sans être tenue pour acquise.</p></div>
+</div>
+<div class="foot"><span></span><span>Proposition théorique centrale</span></div>
+</section>
+
+<!-- 8 · Frontières -->
+<style>
+#frontieres{gap:14px;padding-bottom:84px}
+.frw{flex:1;min-height:0;display:grid;grid-template-columns:820px 1fr;gap:22px;align-items:center}
+.sch{position:relative;width:820px;height:490px}
+.sch>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.sch .sp{stroke:#B9C8E6;stroke-width:2.5;fill:none;stroke-dasharray:6 7;transition:stroke .3s,opacity .3s}
+.sch .sp.on{stroke:var(--orange);stroke-width:4;animation:dash .9s linear infinite}
+.sch .rel{fill:none;stroke-width:4;stroke-linecap:round;opacity:.35;transition:opacity .3s}
+.sch .rel.on{opacity:1;stroke-dasharray:10 8;animation:dash 1s linear infinite}
+.sch .rl{font:700 16px Tinos,serif;opacity:.55;transition:opacity .3s}.sch .rl.on{opacity:1}
+.sch .zl{font:700 14px Tinos,serif;letter-spacing:.08em;text-transform:uppercase}
+.hubS{position:absolute;left:410px;top:250px;width:170px;height:170px;margin:-85px 0 0 -85px;border-radius:50%;background:radial-gradient(circle at 30% 25%,#fff,#E9F0FC);border:3px solid var(--navy);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:4px;box-shadow:0 14px 34px rgba(18,40,107,.2)}
+.hubS::after{content:"";position:absolute;inset:-12px;border-radius:50%;border:2px solid rgba(232,116,42,.5);animation:ping 2.4s ease-out infinite}
+.hubS b{font-size:17px;line-height:1.15;color:var(--navy)}.hubS small{font-size:13px;color:var(--brown)}
+.nd{position:absolute;width:150px;margin-left:-75px;display:flex;flex-direction:column;align-items:center;gap:6px;background:none;border:0;cursor:pointer;font:inherit;color:inherit;text-align:center;transition:transform .25s,opacity .3s}
+.nd .ic{transition:transform .25s,box-shadow .25s}
+.nd b{font-size:17px;line-height:1.15;color:var(--ink);background:rgba(255,255,255,.92);padding:2px 8px;border-radius:8px}
+.nd:hover,.nd:focus-visible{outline:none;transform:translateY(-4px)}
+.nd.on .ic{transform:scale(1.15);box-shadow:0 0 0 6px rgba(232,116,42,.3),0 10px 22px rgba(18,40,107,.25)}
+.sch.sel .nd:not(.on){opacity:.55}
+.frD{display:flex;flex-direction:column;gap:12px;background:rgba(255,255,255,.96);border:1px solid var(--line);border-left:6px solid var(--navy);border-radius:18px;padding:20px 22px;box-shadow:0 12px 28px rgba(18,40,107,.1);align-self:stretch;justify-content:center}
+.frD.o{border-left-color:var(--brown)}
+.frD.in>*{animation:up .45s cubic-bezier(.2,.8,.2,1) both}.frD.in>*:nth-child(2){animation-delay:.06s}.frD.in>*:nth-child(3){animation-delay:.12s}.frD.in>*:nth-child(4){animation-delay:.18s}.frD.in>*:nth-child(5){animation-delay:.24s}
+.frD .dt{font-family:var(--display);font-size:28px;line-height:1.1;color:var(--ink)}
+.frD .qq{font-size:23px;font-style:italic;color:var(--brown);border-left:4px solid var(--orange);padding-left:12px}
+.frD .lb{font-size:14px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--brown)}
+.frD p{font-size:20.5px;line-height:1.45}
+</style>
+<section class="slide" id="frontieres" data-title="Frontières entre construits">
+<div class="bg"></div>
+<div class="sh a"><span class="ic lg bd" data-i="layers"></span><div><p class="eyebrow">Chapitre 4 · tableau 4.4 · distinguer sans séparer</p><h2>Un même scénario généré, cinq objets de jugement</h2></div><span class="tip pop" style="--i:2"><span class="hand"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V10m0-.5V8a1.5 1.5 0 0 1 3 0v2m0 0a1.5 1.5 0 0 1 3 0v4a6 6 0 0 1-6 6h-1a6 6 0 0 1-5-2.7L4.5 14a1.5 1.5 0 0 1 2.5-1.6L9 15"/></svg></span>Cliquez sur un construit</span></div>
+<div class="frw">
+<div class="sch pop" style="--i:1" id="sch">
+<svg viewBox="0 0 820 490" aria-hidden="true">
+<text class="zl" x="120" y="18" text-anchor="middle" fill="#12286B">Postures face à l’IAG</text>
+<text class="zl" x="700" y="18" text-anchor="middle" fill="#7A3412">Citoyenneté numérique</text>
+<line x1="410" y1="40" x2="410" y2="75" stroke="#E3A574" stroke-width="0"/>
+<path class="sp" data-s="0" d="M410 250 L120 115"/><path class="sp" data-s="1" d="M410 250 L410 70"/><path class="sp" data-s="2" d="M410 250 L700 115"/><path class="sp" data-s="3" d="M410 250 L120 390"/><path class="sp" data-s="4" d="M410 250 L700 390"/>
+<path class="rel" id="r41" d="M175 95 Q 410 -10 645 95" stroke="#12286B"/>
+<path class="rel" id="r42" d="M175 420 Q 410 525 645 420" stroke="#C2652A"/>
+<text class="rl" id="t41" x="300" y="44" text-anchor="middle" fill="#12286B">H4.1</text>
+<text class="rl" id="t42" x="410" y="484" text-anchor="middle" fill="#C2652A">H4.2</text>
+</svg>
+<div class="hubS"><span class="ic nv" data-i="robot"></span><b>Scénario de formation<br>généré par l’IAG</b><small>une même situation</small></div>
+<div id="frG"></div>
+</div>
+<div class="frD a" style="--i:2" id="frD"></div>
+</div>
+<div class="foot"><span></span><span>Distinguer sans séparer</span></div>
+</section>
+
+<!-- 9 · Articulation -->
+<style>
+#articulation{gap:12px;padding-bottom:82px}
+.art{display:grid;grid-template-columns:1fr 96px 1fr 96px 1fr;align-items:stretch;flex:1;min-height:0}
+.mc{background:rgba(255,255,255,.96);border:2px solid #C6D3EC;border-radius:20px;padding:10px;display:flex;flex-direction:column;gap:7px;box-shadow:0 10px 26px rgba(18,40,107,.1);transition:opacity .4s,transform .4s,box-shadow .4s,border-color .4s}
+.mc .mh{background:linear-gradient(135deg,#0D1D52,#2B4C9A);color:#fff;border-radius:12px;padding:8px;text-align:center;font-family:var(--display);font-size:24px}
+.mc .mm{background:linear-gradient(135deg,#7A3412,#A8501E);color:#fff;border-radius:10px;padding:6px 8px;text-align:center;font-weight:700;font-size:18px;line-height:1.2}
+.mc .msub{font-size:14.5px;font-style:italic;text-align:center;color:var(--navy);line-height:1.25}
+.it{flex:1;max-height:92px;display:flex;align-items:center;gap:12px;border-radius:12px;padding:8px 12px;background:#EEF3FC;border:1px solid transparent;cursor:pointer;font:inherit;text-align:left;color:var(--ink);transition:transform .2s,background .2s,border-color .2s}
+.it.b{background:#F6E9DF}
+.it:hover,.it:focus-visible{transform:translateX(4px);outline:none;border-color:var(--navy2)}
+.it.on{border-color:var(--brown);background:#fff;box-shadow:0 0 0 3px rgba(122,52,18,.18)}
+.it svg{width:32px;height:32px;flex:none;fill:none;stroke:var(--navy);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.it span{font-weight:700;font-size:19px;line-height:1.22}
+.it span u{text-decoration-color:var(--brown);text-decoration-thickness:3px;text-underline-offset:4px;font-style:italic}
+.mnote{font-size:13.5px;font-style:italic;text-align:center;color:#3B4252;margin-top:auto}
+.ar{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;transition:opacity .4s}
+.ar .lab{font-weight:700;font-style:italic;font-size:16px;color:var(--brown);background:#FBF1EA;border:1.5px solid #D9A887;border-radius:10px;padding:4px 8px;text-align:center;line-height:1.15}
+.ar svg{width:84px;height:30px;overflow:visible}
+.ar .ln{stroke:var(--brown);stroke-width:5;fill:none;stroke-linecap:round}
+.ar .dot{fill:#C2652A;animation:trv 1.6s linear infinite}
+@keyframes trv{from{transform:translateX(0);opacity:0}15%{opacity:1}85%{opacity:1}to{transform:translateX(62px);opacity:0}}
+.loop{position:relative;height:58px}
+.loop svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.loop .lp{fill:none;stroke:var(--brown);stroke-width:5;stroke-dasharray:12 9;animation:dashr 1.4s linear infinite;stroke-linecap:round}
+@keyframes dashr{to{stroke-dashoffset:42}}
+.loop .ll{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#FBF1EA;border:2px solid #D9A887;border-radius:999px;padding:6px 26px;font-weight:700;font-size:19px;color:var(--ink);white-space:nowrap;cursor:pointer;font-family:var(--sans)}
+.loop .ll.on{box-shadow:0 0 0 4px rgba(122,52,18,.2);border-color:var(--brown)}
+.artD{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center;background:linear-gradient(90deg,#EEF3FC,#fff);border:1px solid var(--line);border-left:6px solid var(--brown);border-radius:16px;padding:10px 18px;min-height:74px}
+.artD.in>*{animation:up .4s cubic-bezier(.2,.8,.2,1) both}
+.artD .k{font-family:var(--display);font-size:20px;color:var(--brown);white-space:nowrap}
+.artD p{font-size:17.5px;line-height:1.4}
+.steps{display:flex;gap:6px;align-items:center;margin-left:auto}
+.steps .btn{padding:6px 14px;font-size:15px}
+#articulation.stg .mc,#articulation.stg .ar,#articulation.stg .loop{opacity:.28}
+#articulation.stg .lit{opacity:1;transform:translateY(-4px);border-color:var(--brown);box-shadow:0 16px 34px rgba(122,52,18,.18)}
+</style>
+<section class="slide" id="articulation" data-title="Articulation Giordan, Efklides, Pintrich">
+<div class="bg"></div>
+<div class="row a"><div class="sh"><span class="ic lg nv" data-i="brain"></span><div><p class="eyebrow">Noyau explicatif · proposition d’articulation théorique</p><h2>Comment Giordan, Efklides et Pintrich s’articulent</h2></div></div>
+<div class="steps"><span class="tip" style="margin:0 10px 0 0"><span class="hand"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V10m0-.5V8a1.5 1.5 0 0 1 3 0v2m0 0a1.5 1.5 0 0 1 3 0v4a6 6 0 0 1-6 6h-1a6 6 0 0 1-5-2.7L4.5 14a1.5 1.5 0 0 1 2.5-1.6L9 15"/></svg></span>Décortiquez pas à pas</span><button class="btn" type="button" data-st="1">1</button><button class="btn" type="button" data-st="2">2</button><button class="btn" type="button" data-st="3">3</button><button class="btn" type="button" data-st="4">4</button><button class="btn" type="button" data-st="0">Tout</button></div></div>
+<div class="art a" style="--i:1" id="art"></div>
+<div class="loop a" style="--i:2" id="loopE"><svg viewBox="0 0 1472 58" preserveAspectRatio="none"><path class="lp" d="M1325 0 V 29 H 147 V 0"/></svg><button class="ll" type="button" data-it="loop">↺ Réexamen des conceptions et des stratégies</button></div>
+<div class="artD a" style="--i:3" id="artD"></div>
+<div class="foot"><span></span><span>Relations à investiguer, non causalité démontrée</span></div>
+</section>
+
+<!-- 12 · Devis et temporalité -->
+<style>
+.tl{display:flex;align-items:stretch;gap:0;margin-top:6px}
+.tn{flex:none;border-radius:14px;padding:14px 12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;font-weight:700;color:var(--ink);background:#fff;border:1px solid var(--line);box-shadow:0 6px 16px rgba(18,40,107,.08);font-size:21px}
+.tn small{font-weight:400;font-size:14.5px;color:var(--brown)}
+.tn.t{background:var(--navy);color:#fff;border-color:var(--navy)}.tn.t small{color:#CFE0FA}
+.tn.f{background:var(--peach);border-color:#F3C7A4;cursor:pointer;min-width:132px;font:inherit;font-weight:700;font-size:21px;color:var(--ink);transition:transform .2s}
+.tn.f:hover{transform:translateY(-4px)}
+.tn.f.on{background:var(--brown);color:#fff;border-color:var(--brown)}.tn.f.on small{color:#F6D2B5}
+.tn.f:hover,.tn.f:focus-visible,.tn.f.on{outline:3px solid var(--orange);outline-offset:2px}
+.tc{flex:1;min-width:12px;height:3px;align-self:center;background:repeating-linear-gradient(90deg,var(--brown) 0 8px,transparent 8px 14px);background-size:28px 3px;animation:flowx 1s linear infinite}
+@keyframes flowx{to{background-position:28px 0}}
+.tir{display:flex;gap:0;margin:6px 0 0 0}
+.tir span{font-size:13px;font-weight:700;color:var(--navy)}
+#devis{padding-bottom:84px}
+.ph{display:grid;grid-template-columns:1fr 1.3fr;gap:18px;flex:1;min-height:0}
+#fD{justify-content:center}
+#fD h3{font-size:30px!important}
+#fD p{font-size:20px!important;line-height:1.45}
+#fD .bigF{font-family:var(--display);font-size:84px!important;line-height:1;color:var(--brown);opacity:.9}
+#fD .bigF small{font-size:22px;color:var(--navy);margin-left:12px;font-family:var(--sans);font-weight:700}
+#fD.in>*{animation:up .45s cubic-bezier(.2,.8,.2,1) both}
+#fD p.eyebrow{font-size:15px}
+.ph .card.or p{font-size:19px!important}
+.ph .card.or h3{font-size:24px}
+.ph .card.or{justify-content:space-around}
+#fD h3{font-size:24px}
+</style>
+<section class="slide" id="devis" data-title="Devis et temporalité">
+<div class="bg"></div>
+<div class="sh a"><span class="ic lg nv" data-i="calendar"></span><div><p class="eyebrow">Chapitre 12 · DBR · suivi longitudinal intragroupe · méthodes mixtes</p><h2>Deux phases, six séquences, cinq transitions</h2></div><span class="tip pop" style="--i:2"><span class="hand"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V10m0-.5V8a1.5 1.5 0 0 1 3 0v2m0 0a1.5 1.5 0 0 1 3 0v4a6 6 0 0 1-6 6h-1a6 6 0 0 1-5-2.7L4.5 14a1.5 1.5 0 0 1 2.5-1.6L9 15"/></svg></span>Cliquez sur une séquence F₁ à F₆</span></div>
+<div class="row a" style="--i:1;gap:14px">
+<div class="card bl" style="flex:1;padding:12px 18px"><p><b>Phase 1 · enquête diagnostique</b> · étudiants de première année de six masters marocains · questionnaire en ligne</p></div>
+<div class="card br" style="flex:1;padding:12px 18px"><p><b>Phase 2 · intervention</b> · cohorte IFTEC · module ITE (S2 2026-2027, 50 h) · HyFlex</p></div>
+</div>
+<div class="tl a" style="--i:2" id="tl"></div>
+<div class="ph a" style="--i:3">
+<div class="card" id="fD"></div>
+<div class="card or"><h3>À chaque séquence et à chaque transition</h3>
+<p style="font-size:17px"><b>TIR₁ à TIR₆</b> · tests intermédiaires (20 min, sans aide), acquis situés et jugements de confiance → calibrage (erreur absolue, biais).</p>
+<p style="font-size:17px"><b>Traces</b> · grille d’observation (Pintrich), microjournaux, questionnaire court d’expériences métacognitives (Efklides), historiques de prompts.</p>
+<p style="font-size:17px"><b>Transitions F₁′ à F₅′</b> · analyse des données, décision argumentée (modifier, maintenir, réorienter), journal de conception, grilles TPACK et allostérique.</p>
+<p style="font-size:17px"><b>Entretiens d’explicitation</b> · après F₃ (avant F₃′), puis après Tf avec les mêmes volontaires.</p></div>
+</div>
+<div class="foot"><span></span><span>Cliquez sur une séquence</span></div>
+</section>
+
+<!-- 14 · Questionnaire -->
+<style>
+.fwrap{flex:1;min-height:0;display:grid;grid-template-columns:1fr 390px 1fr;gap:36px;align-items:center}
+.fside{display:flex;flex-direction:column;gap:14px}
+.fbox{background:rgba(255,255,255,.95);border:1px solid var(--line);border-left:6px solid var(--navy);border-radius:16px;padding:12px 16px;box-shadow:0 8px 20px rgba(18,40,107,.08)}
+.fbox.w{border-left-color:var(--orange)}
+.ftag{font-weight:700;color:var(--brown);font-size:17px;margin-bottom:6px}
+.flist{list-style:none;display:flex;flex-direction:column;gap:5px}
+.flist li{font-size:16.5px;line-height:1.3;color:var(--body);padding-left:16px;position:relative}
+.flist li::before{content:"";position:absolute;left:0;top:.5em;width:7px;height:7px;border-radius:50%;background:var(--orange)}
+.flink{display:inline-block;margin-top:8px;font-weight:700;font-size:16px;color:#fff;background:var(--navy);padding:8px 16px;border-radius:999px;text-decoration:none}
+.phone{position:relative;width:380px;height:690px;border-radius:52px;background:#111827;padding:14px;box-shadow:0 30px 60px rgba(18,40,107,.35),inset 0 0 0 2px #374151}
+.pnotch{position:absolute;top:22px;left:50%;transform:translateX(-50%);width:110px;height:28px;border-radius:20px;background:#111827;z-index:3}
+.pscreen{width:100%;height:100%;border-radius:40px;background:#E8ECF6;overflow-y:auto;padding:52px 12px 30px;font-family:Roboto,Arial,sans-serif;scrollbar-width:thin}
+.pscreen p{font-family:Roboto,Arial,sans-serif}
+.fcard{background:#fff;border-radius:10px;padding:13px 15px;border:1px solid #dadce0;margin-bottom:10px}
+.ftitle{border-top:10px solid var(--navy)}
+.fname{font-size:19px!important;line-height:1.25!important;color:#202124!important;margin-bottom:6px}
+.fdesc{font-size:12.5px!important;line-height:1.45!important;color:#3c4043!important;margin-bottom:5px}
+.fsec{background:var(--navy);color:#fff;border-radius:10px;padding:10px 14px;margin-bottom:10px}
+.fsec p{color:#fff!important;font-size:14.5px!important;line-height:1.3!important}
+.fsec p.h{font-size:12px!important;color:#e4e9f7!important;margin-top:4px}
+.fqt{font-size:14px!important;line-height:1.4!important;color:#202124!important;margin-bottom:6px}
+.fqh{font-size:12px!important;color:#5f6368!important;margin-bottom:5px}
+.req{color:#d93025}
+.fo{display:flex;gap:9px;align-items:flex-start;padding:6px 0;font-size:13px;line-height:1.35;color:#202124;cursor:pointer}
+.fo input,.gc input{accent-color:var(--navy);width:17px;height:17px;flex:none;cursor:pointer}
+.grow{border-top:1px solid #eceff4;padding:8px 0 3px}
+.grow p{font-size:12.5px!important;line-height:1.35!important;color:#202124!important;margin-bottom:5px}
+.gopts{display:grid;gap:2px}
+.gc{display:flex;flex-direction:column;align-items:center;gap:3px;text-align:center;cursor:pointer;padding:4px 1px;border-radius:6px}
+.gc span{font-size:9.5px;line-height:1.15;color:#5f6368}
+.gc:has(input:checked){background:#E1ECFB}
+.pscreen textarea{width:100%;border:0;border-bottom:1px solid #9aa0a6;font:13px Roboto,Arial,sans-serif;padding:6px 0;resize:none;background:transparent;outline:none}
+.fnav{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:4px 2px 8px}
+.fbtn{background:var(--navy);color:#fff;border:0;border-radius:6px;padding:8px 18px;font:500 14px Roboto,Arial,sans-serif;cursor:pointer}
+.fbtn.g{background:#fff;color:var(--navy);border:1px solid #dadce0}
+.fprog{flex:1;min-width:60px;height:8px;border-radius:4px;background:#d2d8ea;overflow:hidden}.fprog i{display:block;height:100%;background:var(--navy);transition:width .3s}
+.fpn{font-size:11px;color:#5f6368;width:100%;text-align:right}
+.fpath{font-size:12px!important;color:var(--brown)!important;font-weight:500;margin-bottom:8px}
+</style>
+<section class="slide" id="questionnaire" data-title="Questionnaire diagnostique">
+<div class="bg"></div>
+<div class="sh a"><span class="ic lg bd" data-i="clipboard"></span><div><p class="eyebrow">Phase 1 · version définitive en ligne · aperçu interactif sans envoi</p><h2>Le questionnaire diagnostique des postures face à l’IAG</h2></div></div>
+<div class="fwrap a" style="--i:1">
+<div class="fside">
+<div class="fbox"><p class="ftag">Ce qu’il mesure</p><ul class="flist"><li><b>Q1–Q6</b> · caractéristiques et expériences (V1, V2)</li><li><b>Q7</b> · représentations (4)</li><li><b>Q8</b> · finalités d’usage (4)</li><li><b>Q9</b> · posture instrumentale (4)</li><li><b>Q10</b> · posture cognitive (8)</li><li><b>Q11</b> · posture métacognitive (8)</li><li><b>Q12</b> · posture éthique (6)</li><li><b>Q13–Q14</b> · mise en situation et justification</li><li><b>Q15</b> · besoins (facultative)</li></ul></div>
+<div class="fbox w"><p class="ftag">Choix d’échelle</p><p style="font-size:16px">Quatre niveaux sans point médian (Jamais ou presque → Toujours ou presque), « Non applicable » et « Je ne sais pas » traités comme données manquantes. Items inversés répartis dans chaque bloc.</p></div>
+</div>
+<div class="phone"><div class="pnotch"></div><div class="pscreen" id="fs"></div></div>
+<div class="fside">
+<div class="fbox"><p class="ftag">Branchement</p><ul class="flist"><li><b>Q3 = Non, jamais</b> → Q6, Q7, puis Q13–Q15</li><li><b>Q5 = Jamais</b> → Q6, Q7, puis Q13–Q15</li><li>Sinon → parcours complet</li></ul><p style="font-size:15px;margin-top:6px">L’aperçu applique ces renvois : essayez-les.</p></div>
+<div class="fbox"><p class="ftag">En chiffres</p><p style="font-size:16px"><b>15</b> questions · <b>43</b> unités de réponse · <b>8 à 10</b> minutes · étudiants de première année · loi 09-08</p><a class="flink" href="https://docs.google.com/forms/d/e/1FAIpQLSeCijEkcEScY4m9ktbi5aMRDbPNpQRGnIceI2HeVd6TnAJkXQ/viewform" target="_blank" rel="noopener">Ouvrir le formulaire réel ↗</a></div>
+</div>
+</div>
+<div class="foot"><span></span><span>Rien n’est enregistré dans l’aperçu</span></div>
+</section>
+
+<!-- 15 · TPACK -->
+<style>
+#tpack{gap:12px;padding-bottom:86px;justify-content:space-between}
+.shift{display:grid;grid-template-columns:1fr 170px 1fr;align-items:stretch;gap:0}
+.us{border-radius:18px;padding:12px 20px;display:flex;align-items:center;gap:16px}
+.us.dom{border:2.5px dashed #9DB0D8;background:#EEF3FC}
+.us.the{border:2.5px solid var(--brown);background:linear-gradient(135deg,#F8EADF,#fff);box-shadow:0 12px 26px rgba(122,52,18,.15)}
+.us .k{font-size:14px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#5E6F99}
+.us.the .k{color:var(--brown)}
+.us h3{font-size:25px;line-height:1.2}.us.dom h3{color:#4A5C8A}
+.us p.o{font-size:17px;font-style:italic;color:#5E6F99}.us.the p.o{color:var(--brown)}
+.shm{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.shm svg{width:130px;height:34px;overflow:visible}
+.shm .ln{stroke:var(--brown);stroke-width:6;fill:none;stroke-linecap:round;stroke-dasharray:140;stroke-dashoffset:140}
+.play .shm .ln{animation:draw 1s .5s ease-out forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.shm span{font-weight:700;font-style:italic;font-size:18px;color:var(--brown);text-align:center;line-height:1.1}
+.tt{display:flex;align-items:center;gap:10px;font-family:var(--display);font-size:22px;color:var(--ink)}
+.tt::before{content:"";border-left:14px solid var(--brown);border-top:9px solid transparent;border-bottom:9px solid transparent}
+.ap{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.apc{position:relative;background:#fff;border:1px solid var(--line);border-top:6px solid var(--navy);border-radius:16px;padding:10px 12px 12px;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;cursor:pointer;font:inherit;color:inherit;box-shadow:0 8px 20px rgba(18,40,107,.08);transition:transform .25s,box-shadow .25s}
+.apc:nth-child(even){border-top-color:var(--brown)}
+.apc:hover,.apc:focus-visible{transform:translateY(-5px);outline:none;box-shadow:0 16px 30px rgba(18,40,107,.16)}
+.apc.on{transform:translateY(-6px);box-shadow:0 0 0 3px rgba(122,52,18,.35),0 16px 30px rgba(18,40,107,.16)}
+.apc .n{position:absolute;left:12px;top:6px;font-family:var(--display);font-size:24px;color:var(--brown)}
+.apc b{font-size:18.5px;line-height:1.2;color:var(--navy)}.apc:nth-child(even) b{color:var(--brown)}
+.apc i{font-size:15px;color:#3B4252;line-height:1.25}
+.apD{background:linear-gradient(90deg,#F8EADF,#fff);border-left:6px solid var(--brown);border-radius:14px;padding:9px 16px;min-height:50px;display:flex;align-items:center}
+.apD p{font-size:17.5px}
+.apD.in p{animation:up .4s cubic-bezier(.2,.8,.2,1) both}
+.df{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.dfc{border-radius:18px;padding:14px 22px;display:flex;align-items:center;gap:18px;color:#fff;cursor:pointer;font:inherit;text-align:left;transition:transform .25s,box-shadow .25s}
+.dfc:hover,.dfc:focus-visible{transform:translateY(-4px);outline:none}
+.dfc.a1{background:linear-gradient(120deg,#2B4C9A,#0D1D52)}.dfc.a2{background:linear-gradient(120deg,#A8501E,#7A3412)}
+.dfc .num{font-family:var(--display);font-size:52px;line-height:1;color:#F6D2B5}
+.dfc h3{color:#fff;font-size:24px}.dfc p{color:#fff;font-size:17.5px;line-height:1.35}
+.dfc .ic{background:rgba(255,255,255,.15);box-shadow:none;--s:#fff;--f:rgba(255,255,255,.35)}
+.tnote{text-align:center;font-style:italic;font-size:17px;color:var(--brown)}
+</style>
+<section class="slide" id="tpack" data-title="Justification de TPACK">
+<div class="bg"></div>
+<div class="sh a"><span class="ic lg nv" data-i="target"></span><div><p class="eyebrow">Partie II · chapitre 7 · justification du modèle</p><h2>Pourquoi TPACK : un cadre de conception et une grille d’analyse</h2></div><span class="tip pop" style="--i:2"><span class="hand"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V10m0-.5V8a1.5 1.5 0 0 1 3 0v2m0 0a1.5 1.5 0 0 1 3 0v4a6 6 0 0 1-6 6h-1a6 6 0 0 1-5-2.7L4.5 14a1.5 1.5 0 0 1 2.5-1.6L9 15"/></svg></span>Cliquez sur les appuis et les fonctions</span></div>
+<div class="shift">
+<div class="us dom a" style="--i:1"><span class="ic lt" data-i="users"></span><div><p class="k">Usage dominant</p><h3>Mesurer les connaissances de l’enseignant</h3><p class="o">Objet évalué : la personne</p></div></div>
+<div class="shm a" style="--i:2"><svg viewBox="0 0 130 34"><path class="ln" d="M6 17h104M98 5l14 12-14 12"/></svg><span>déplacement assumé</span></div>
+<div class="us the pop" style="--i:3"><span class="ic bd" data-i="layers"></span><div><p class="k">Usage dans la thèse</p><h3>Concevoir le dispositif et analyser sa cohérence</h3><p class="o">Objet évalué : l’artefact (le dispositif)</p></div></div>
+</div>
+<p class="tt a" style="--i:4">Cinq appuis dans la littérature</p>
+<div class="ap" id="apG"></div>
+<div class="apD a" style="--i:10" id="apD"></div>
+<p class="tt a" style="--i:11">Double fonction dans la recherche</p>
+<div class="df">
+<button class="dfc a1 a" style="--i:12" type="button" data-df="0"><span class="num">1</span><span class="ic" data-i="grid"></span><span><h3>Cadre de conception</h3><p>Alignement contenu, pédagogie et technologie (dont l’IAG) dans le dispositif HyFlex</p></span></button>
+<button class="dfc a2 a" style="--i:13" type="button" data-df="1"><span class="num">2</span><span class="ic" data-i="search"></span><span><h3>Grille d’analyse</h3><p>Score de cohérence TPACK des configurations successives, de F₁ à F₆ (H5.1, H5.2)</p></span></button>
+</div>
+<p class="tnote a" style="--i:14">TPACK est complété par le modèle allostérique et la double régulation, qu’il ne décrit pas.</p>
+<div class="foot"><span></span><span>Justification du modèle TPACK</span></div>
+</section>
+
+<!-- 16 · Plan -->
+<style>
+.plan{flex:1;display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:16px;margin-bottom:24px}
+.pc:last-child{grid-column:1/-1}
+.pc .pt small{display:block;font-weight:400;font-size:16px;color:var(--brown);margin-top:6px}
+.pc{display:flex;align-items:center;gap:16px;background:rgba(255,255,255,.95);border:1px solid var(--line);border-left:7px solid var(--navy);border-radius:18px;padding:14px 20px;cursor:pointer;box-shadow:0 10px 22px rgba(18,40,107,.09);font:inherit;text-align:left;color:inherit;transition:transform .2s}
+.pc:nth-child(even){border-left-color:var(--brown)}
+.pc:hover,.pc:focus-visible{transform:translateY(-3px);outline:none}
+.pc .pt{font-size:22px;line-height:1.3;font-weight:700;color:var(--ink);flex:1}
+.pc .pn{font-family:var(--display);font-weight:400;color:var(--brown)}
+.pc .mini{display:flex;gap:4px}
+.pc .mini i{width:16px;height:30px;border-radius:4px;background:#DDE3EE}
+.pc .mini i.w{background:var(--navy)}.pc .mini i.e{background:#F0A26A}
+#pmHost{position:static!important}
+.pm{position:absolute!important;inset:26px 36px 40px;z-index:20!important;background:#fff;border-radius:22px;box-shadow:0 24px 60px rgba(18,40,107,.3);border-top:6px solid var(--orange);padding:22px 28px;display:none;flex-direction:column;gap:12px;overflow:auto}
+.pm.on{display:flex;animation:up .35s cubic-bezier(.2,.8,.2,1) both}
+.pmx{position:absolute;top:12px;right:16px;width:44px;height:44px;border-radius:50%;border:0;background:var(--orange);color:#fff;font-size:26px;cursor:pointer}
+.chg{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.chc{border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:14px;padding:10px 14px;display:flex;flex-direction:column;gap:6px}
+.chc:nth-child(even){border-top-color:var(--brown)}
+.cht{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.cht b{font-family:var(--display);font-weight:400;font-size:19px;color:var(--brown)}
+.chn{font-size:18px;line-height:1.25;font-weight:700;color:var(--ink)}
+.secs{list-style:none;display:flex;flex-direction:column;gap:4px}
+.secs li{font-size:16px;line-height:1.3;color:var(--body);padding-left:1.4em;text-indent:-1.4em}
+.secs li b{color:var(--navy)}
+</style>
+<section class="slide" id="plan" data-title="Plan de la thèse">
+<div class="bg"></div>
+<div class="sh a"><span class="ic lg bd" data-i="book"></span><div><p class="eyebrow">Plan arrêté · cliquez sur une partie · couleur = état d’avancement</p><h2>Cinq parties, vingt-cinq chapitres</h2></div></div>
+<div class="plan a" style="--i:1" id="planG"></div>
+<div id="pmHost"></div>
+<div class="foot"><span></span><span>Plan de la thèse</span></div>
+</section>
+
+<!-- 17 · Suite -->
+<style>
+.nx{display:flex;flex:1}
+.nx>.card{flex:1;justify-content:center}
+.cks{display:grid;grid-template-columns:1fr 1fr;gap:4px 36px}
+.ck{display:flex;gap:14px;align-items:flex-start;padding:22px 0;border-bottom:1px dashed var(--line);cursor:pointer}
+.ck input{width:26px;height:26px;accent-color:var(--navy);flex:none;margin-top:3px;cursor:pointer}
+.ck p{font-size:22px}
+.ck input:checked+p{text-decoration:line-through;color:#7A8296}
+.qd{display:flex;gap:12px;align-items:flex-start}
+.qd .ic{margin-top:2px}
+.qd p{font-size:18.5px}
+</style>
+<section class="slide" id="suite" data-title="Prochaines étapes">
+<div class="bg"></div>
+<div class="sh a"><span class="ic lg nv" data-i="flag"></span><div><p class="eyebrow">Feuille de route · cochez au fil de l’avancement</p><h2>Prochaines étapes</h2></div></div>
+<div class="nx">
+<div class="card bl a" style="--i:1"><div class="cks">
+<label class="ck"><input type="checkbox" id="ck0"><p>Finaliser le nouveau scénario du module ITE (six séquences F₁ à F₆)</p></label>
+<label class="ck"><input type="checkbox" id="ck1"><p>Rédiger les chapitres 2 et 3 (postures, régulation, calibrage, étayage), 7 000 à 9 000 mots chacun</p></label>
+<label class="ck"><input type="checkbox" id="ck2"><p>Rédiger le chapitre 5 (ingénierie, TPACK, HyFlex, coévolution)</p></label>
+<label class="ck"><input type="checkbox" id="ck3"><p>Concevoir les figures des modèles centraux et de synthèse</p></label>
+<label class="ck"><input type="checkbox" id="ck4"><p>Faire valider les instruments par le panel d’experts, puis diffuser le questionnaire diagnostique</p></label>
+<label class="ck"><input type="checkbox" id="ck5"><p>Construire l’épreuve de postures, les tâches de pensée critique et l’instrument de citoyenneté numérique (T₀/Tf)</p></label>
+<label class="ck"><input type="checkbox" id="ck6"><p>Mettre les bases de la Partie II (chapitres 6 à 10) avant l’intervention du S2</p></label>
+</div></div>
+</div>
+<div class="foot"><span></span><span>Merci pour votre lecture</span></div>
+</section>
+
+</div></div>
+<div id="bar"><button id="prev" type="button" aria-label="Diapositive précédente">‹ Préc.</button><span id="count">1 / 1</span><button id="next" type="button" aria-label="Diapositive suivante">Suiv. ›</button><button id="mnu" type="button">Menu</button><button id="fsb" type="button">Plein écran</button></div>
+<div class="ov" id="imgLb" role="dialog" aria-label="Figure agrandie"><button class="x" type="button" aria-label="Fermer">×</button><img alt="" id="imgLbImg"></div>
+<div class="ov" id="menu" role="dialog" aria-label="Menu des diapositives"><div class="panel" id="menuP"></div></div>
+
+<script>
+{
+const ICONS={
+grid:'<rect class="f" x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect class="p" x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect class="p" x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect class="p" x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect class="f" x="13.5" y="13.5" width="7" height="7" rx="1.5"/><rect class="p" x="13.5" y="13.5" width="7" height="7" rx="1.5"/>',
+brain:'<path class="f" d="M12 5.5C11 3.7 7.6 3.8 7 6.3 4.8 6.5 3.8 9 5 10.7c-1.7 1.1-1.5 4 .4 4.9-.1 2.4 2.6 3.8 4.7 2.6.6.9 1.2 1.3 1.9 1.4z"/><path class="p" d="M12 5.5C11 3.7 7.6 3.8 7 6.3 4.8 6.5 3.8 9 5 10.7c-1.7 1.1-1.5 4 .4 4.9-.1 2.4 2.6 3.8 4.7 2.6.6.9 1.2 1.3 1.9 1.4V5.5zM12 5.5c1-1.8 4.4-1.7 5 .8 2.2.2 3.2 2.7 2 4.4 1.7 1.1 1.5 4-.4 4.9.1 2.4-2.6 3.8-4.7 2.6-.6.9-1.2 1.3-1.9 1.4"/>',
+search:'<circle class="f" cx="10.5" cy="10.5" r="6"/><circle class="p" cx="10.5" cy="10.5" r="6"/><path class="p" d="M15 15l5.5 5.5"/>',
+globe:'<circle class="f" cx="12" cy="12" r="8.5"/><circle class="p" cx="12" cy="12" r="8.5"/><path class="p" d="M3.5 12h17M12 3.5c2.6 2.4 3.8 5.3 3.8 8.5s-1.2 6.1-3.8 8.5c-2.6-2.4-3.8-5.3-3.8-8.5S9.4 5.9 12 3.5z"/>',
+cycle:'<circle class="f" cx="12" cy="12" r="4"/><path class="p" d="M19.5 12a7.5 7.5 0 0 1-13 5.1M4.5 12a7.5 7.5 0 0 1 13-5.1M17.5 3.5v3.4h-3.4M6.5 20.5v-3.4h3.4"/>',
+route:'<circle class="f" cx="6" cy="18" r="2.6"/><circle class="p" cx="6" cy="18" r="2.6"/><circle class="p" cx="18" cy="6" r="2.6"/><path class="p" d="M8.6 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.4"/>',
+chart:'<rect class="f" x="4" y="12" width="4" height="8" rx="1"/><rect class="p" x="4" y="12" width="4" height="8" rx="1"/><rect class="p" x="10" y="7" width="4" height="13" rx="1"/><rect class="f" x="16" y="4" width="4" height="16" rx="1"/><rect class="p" x="16" y="4" width="4" height="16" rx="1"/>',
+target:'<circle class="f" cx="12" cy="12" r="8.5"/><circle class="p" cx="12" cy="12" r="8.5"/><circle class="p" cx="12" cy="12" r="5"/><circle class="d" cx="12" cy="12" r="2"/>',
+link:'<path class="f" d="M9 15l6-6"/><path class="p" d="M9.5 14.5l5-5M10.5 6.5l1.8-1.8a4 4 0 0 1 5.7 5.7l-1.8 1.8M13.5 17.5l-1.8 1.8a4 4 0 0 1-5.7-5.7l1.8-1.8"/>',
+users:'<circle class="f" cx="17" cy="8.5" r="2.8"/><path class="f" d="M14.5 14c3.3-.6 6.5 1.4 6.5 5h-5z"/><circle class="p" cx="9" cy="8" r="3.4"/><path class="p" d="M3 19.5c0-3.4 2.7-5.8 6-5.8s6 2.4 6 5.8"/>',
+layers:'<path class="f" d="M12 3l9 5-9 5-9-5z"/><path class="p" d="M12 3l9 5-9 5-9-5zM3 12.5l9 5 9-5M3 16.5l9 5 9-5"/>',
+robot:'<rect class="f" x="5" y="8" width="14" height="11" rx="3"/><rect class="p" x="5" y="8" width="14" height="11" rx="3"/><path class="p" d="M12 8V4.5M9 13h.01M15 13h.01M9.5 16h5"/><circle class="d" cx="12" cy="4" r="1.2"/>',
+question:'<circle class="f" cx="12" cy="12" r="8.5"/><circle class="p" cx="12" cy="12" r="8.5"/><path class="p" d="M9.6 9.3a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2.2-2.4 3.8"/><circle class="d" cx="12" cy="16.8" r="1.2"/>',
+calendar:'<rect class="f" x="4" y="5.5" width="16" height="14" rx="2.5"/><rect class="p" x="4" y="5.5" width="16" height="14" rx="2.5"/><path class="p" d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/>',
+clipboard:'<rect class="f" x="5" y="4.5" width="14" height="16" rx="2.5"/><rect class="p" x="5" y="4.5" width="14" height="16" rx="2.5"/><rect class="p" x="9" y="2.8" width="6" height="3.4" rx="1.2"/><path class="p" d="M8.5 13l2.2 2.2 4.8-4.8"/>',
+book:'<path class="f" d="M12 6.5C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5z"/><path class="p" d="M12 6.5C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5M12 6.5c2-1.5 5-2 8.5-1.5v13c-3.5-.5-6.5 0-8.5 1.5V6.5"/>',
+flag:'<path class="f" d="M6 4h11l-2.5 4L17 12H6z"/><path class="p" d="M6 21V4h11l-2.5 4L17 12H6"/>',
+gear:'<circle class="f" cx="12" cy="12" r="3.2"/><circle class="p" cx="12" cy="12" r="3.2"/><path class="p" d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M5.6 18.4l1.8-1.8M16.6 7.4l1.8-1.8"/>',
+heart:'<path class="f" d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/><path class="p" d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/>',
+vs:'<path class="f" d="M4 6l6 6-6 6z"/><path class="p" d="M4 6l6 6-6 6M20 6l-6 6 6 6"/>'
+};
+const ic=(n,c)=>'<span class="ic '+(c||'')+'"><svg viewBox="0 0 24 24" aria-hidden="true">'+(ICONS[n]||'')+'</svg></span>';
+document.querySelectorAll('[data-i]').forEach(e=>{e.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+(ICONS[e.dataset.i]||'')+'</svg>';});
+
+/* Sommaire */
+const SOM=[['avancement','chart','État d’avancement','Ce qui est rédigé, ce qui reste'],['problematique','target','Problématique et hypothèses','Q1 à Q5 cliquables : hypothèses, variables, instruments'],['cadre','link','Cadre théorique','Six modèles, Facione et Choi, d’usager à concepteur'],['articulation','brain','Noyau explicatif','Giordan, Efklides et Pintrich pas à pas'],['devis','calendar','Méthodologie','Devis, questionnaire diagnostique, TPACK'],['plan','book','Plan et suite','Vingt-cinq chapitres, prochaines étapes']];
+document.getElementById('somGrid').innerHTML=SOM.map((s,k)=>'<button class="card click a" style="--i:'+(k+1)+'" data-go="'+s[0]+'">'+ic(s[1],k%2?'bd':'nv')+'<p class="n">'+String(k+1).padStart(2,'0')+'</p><h3>'+s[2]+'</h3><p>'+s[3]+'</p></button>').join('');
+
+/* Avancement */
+const BARS=[['Chapitre 1','Interactions humain-IAG',11900,''],['Chapitre 4','Pensée critique et citoyenneté',10200,''],['Chapitre 11','Architecture et hypothèses',4400,''],['Chapitre 12','Devis et temporalités',2500,''],['Chapitre 13','Terrain et posture',3500,''],['Chapitre 14','Instruments',3600,''],['Chapitre 15','Traitement des données',3600,''],['Chapitre 3','Section 3.4.3 (matériaux)',450,'o']];
+const mxw=12000;
+document.getElementById('bars').innerHTML=BARS.map((b,k)=>'<div class="prow2"><p class="lab">'+b[0]+'<small>'+b[1]+'</small></p><div class="track"><div class="seg '+b[3]+'" style="--i:'+k+';width:'+(b[2]/mxw*100).toFixed(1)+'%"></div></div><p class="v">'+b[2].toLocaleString('fr-FR')+'</p></div>').join('');
+const W=[1,4,11,12,13,14,15],E=[3];
+document.getElementById('chs').innerHTML=Array.from({length:25},(_,i)=>i+1).map(n=>'<span class="'+(W.includes(n)?'w':E.includes(n)?'e':'')+'">'+n+'</span>').join('');
+
+/* Problématique : mots */
+const pw=document.getElementById('probW');pw.innerHTML=pw.textContent.split(/(\s+)/).map((w,k)=>'<span style="--w:'+k+'">'+w+'</span>').join('');
+
+/* Chaîne */
+const CH=[['gear','Concevoir','TPACK · DEC','nv','Concevoir le dispositif et apprécier sa cohérence','TPACK (Mishra et Koehler, 2006) sert de cadre de conception et de grille d’analyse de la cohérence technopédagogique ; le cadre du Digital Education Council (2025) donne place au jugement et à l’expertise disciplinaire.','Grille TPACK à T₀, à chaque transition F₁′ à F₅′ et au bilan · H5'],
+['vs','Confronter','Giordan','bd','Créer des situations où les conceptions sont mises à l’épreuve','Le modèle allostérique : transformer les conceptions en s’appuyant sur elles, par confrontation, déconstruction et reconstruction.','Situations avec et sans confrontation · H2.1'],
+['brain','Réguler','Pintrich','nv','Planifier, surveiller, contrôler, réfléchir','La régulation cognitive (Pintrich, 2000) est le mécanisme central : sa fréquence et son autonomie sont suivies au fil des six séquences.','Grille d’observation, traces, microjournaux · H2, H3.1'],
+['heart','Éprouver','Efklides','bd','Ce que l’étudiant ressent déclenche ou non le contrôle','Les expériences métacognitives (Efklides, 2011) : difficulté, confiance, fluidité. La fluidité d’une réponse générée peut ne pas déclencher l’examen qu’elle exigerait.','Questionnaire court, calibrage confiance-performance · H3.2'],
+['search','Juger','Facione','nv','La qualité du jugement construit et explicité','Le rapport Delphi (Facione, 1990) : interprétation, analyse, évaluation, inférence, explication ; l’autorégulation est analysée à part pour ne pas confondre processus et compétences.','Tâches de performance à T₀ et Tf · H3'],
+['globe','S’engager','Choi','bd','Répondre de son jugement dans l’environnement numérique','Choi (2016) : résistance critique et éthique numérique, retenues parmi quatre catégories.','Instrument de citoyenneté numérique à T₀ et Tf · H4']];
+const chain=document.getElementById('chain');
+chain.innerHTML+=CH.map((c,k)=>(k?'<div class="lk"></div>':'')+'<button class="cn" type="button" data-c="'+k+'">'+ic(c[0],'lg '+c[3])+'<span class="vb">'+c[1]+'</span><span class="wh">'+c[2]+'</span></button>').join('');
+function chainSel(k){chain.querySelectorAll('.cn').forEach((b,j)=>b.classList.toggle('on',j==k));const c=CH[k];document.getElementById('chainD').innerHTML='<div class="row">'+ic(c[0],c[3])+'<div><p class="eyebrow" style="font-size:15px">'+c[1]+' · '+c[2]+'</p><h3>'+c[4]+'</h3></div></div><div class="cols"><p style="grid-column:span 2">'+c[5]+'</p><p><b>Dans la recherche :</b> '+c[6]+'</p></div>';}
+chain.addEventListener('click',e=>{const b=e.target.closest('.cn');if(b)chainSel(+b.dataset.c);});
+chainSel(2);
+function placeNoyau(){const n=chain.querySelectorAll('.cn');if(!n.length||!n[1].offsetWidth)return;const a=n[1].offsetLeft,z=n[3].offsetLeft+n[3].offsetWidth;const ny=document.getElementById('noyau');ny.style.left=a+'px';ny.style.width=(z-a)+'px';}
+
+/* Facione & Choi */
+const FAC=[['Interprétation','Déterminer ce que la réponse générée affirme réellement, au-delà de sa formulation.','Que dit vraiment ce scénario généré ?'],['Analyse','Repérer les arguments, les présupposés et la structure du raisonnement proposé.','Sur quels présupposés repose-t-il ?'],['Évaluation','Apprécier la crédibilité et la solidité des affirmations, en les confrontant à d’autres sources (lecture latérale).','Est-il fondé et vérifiable ?'],['Inférence','Tirer des conclusions fondées et envisager d’autres possibilités.','Que peut-on en conclure, et quelles alternatives ?'],['Explication','Rendre compte de ses critères et de son jugement : la justification est observable dans les tâches.','Pourquoi le retenir ou le rejeter ?'],['Autorégulation','Examiner et corriger ses propres inférences. Analysée à part du score principal, par une tâche en deux temps, pour la distinguer de la régulation cognitive (H3).','Mon jugement a-t-il été correct ?']];
+const fac=document.getElementById('fac');
+fac.insertAdjacentHTML('beforeend',FAC.map((f,k)=>{const a=(-90+k*60)*Math.PI/180;return '<button class="sk'+(k==5?' apart':'')+'" type="button" data-k="'+k+'" style="left:'+(190+136*Math.cos(a)).toFixed(1)+'px;top:'+(190+136*Math.sin(a)).toFixed(1)+'px">'+f[0]+'</button>';}).join(''));
+const facD=document.getElementById('facD');
+function facSel(k){fac.querySelectorAll('.sk').forEach((b,j)=>b.classList.toggle('on',j==k));const f=FAC[k];facD.classList.toggle('o',k==5);facD.classList.remove('in');void facD.offsetWidth;facD.innerHTML='<p class="eyebrow" style="font-size:14px">Compétence '+(k+1)+' sur 6'+(k==5?' · analysée à part':'')+'</p><p class="dt">'+f[0]+'</p><p>'+f[1]+'</p><p class="ex">Face à l’IAG : « '+f[2]+' »</p>';facD.classList.add('in');}
+fac.addEventListener('click',e=>{const b=e.target.closest('.sk');if(b)facSel(+b.dataset.k);});facSel(2);
+const CHO=[['Éthique numérique',1,'Intégrité des productions, transparence sur la part de l’outil, droits d’auteur, confidentialité des données, attention aux effets sur les personnes, jusqu’aux futurs apprenants.','heart'],['Littératie médiatique et informationnelle',0,'Elle recouvre en grande partie la pensée critique appliquée aux contenus et la littératie de l’IA (chapitre 1) : la retenir conduirait à mesurer deux fois les mêmes capacités.','book'],['Participation et engagement',0,'Pratiques politiques, économiques et culturelles qui se déploient au-delà d’un module, que celui-ci ne permet ni de solliciter systématiquement ni d’observer.','users'],['Résistance critique',1,'Interroger les conditions qui rendent une réponse possible : qui a conçu l’outil, à partir de quelles données, au service de quels intérêts, avec quels effets sur l’apprentissage.','globe']];
+const cho=document.getElementById('choi');cho.innerHTML=CHO.map((c,k)=>'<button class="cat '+(c[1]?'keep':'drop')+'" type="button" data-k="'+k+'"><span class="row" style="gap:8px">'+ic(c[3],'sm '+(c[1]?'bd':'lt'))+'<span class="st2">'+(c[1]?'retenue':'non retenue')+'</span></span><b>'+c[0]+'</b></button>').join('');
+const choD=document.getElementById('choiD');
+function choSel(k){cho.querySelectorAll('.cat').forEach((b,j)=>b.classList.toggle('on',j==k));const c=CHO[k];choD.classList.remove('in');void choD.offsetWidth;choD.innerHTML='<p class="eyebrow" style="font-size:14px">'+(c[1]?'Dimension retenue':'Dimension non retenue comme objet de développement')+'</p><p class="dt">'+c[0]+'</p><p>'+c[2]+'</p>';choD.classList.add('in');}
+cho.addEventListener('click',e=>{const b=e.target.closest('.cat');if(b)choSel(+b.dataset.k);});choSel(3);
+/* Frontières */
+const FR=[['Posture métacognitive','users','nv','Examiner les opérations intellectuelles qu’il a confiées à l’IAG.','Sa propre activité instrumentée','Dimension des postures · épreuve de postures (T₀, Tf)','Que fait l’outil à ma place ?',120,115,'H4.1','r41'],
+['Pensée critique','search','bd','Évaluer la pertinence pédagogique du scénario généré.','La validité et la qualité du contenu','Compétences de Facione · tâches de performance (T₀, Tf) · H3','Ce scénario est-il pédagogiquement pertinent ?',410,70,'H3',''],
+['Résistance critique','globe','nv','Interroger les normes pédagogiques, les représentations culturelles ou les rapports de pouvoir véhiculés par ce scénario.','Les conditions de production et les intérêts inscrits dans le contenu','Choi · instrument de citoyenneté numérique','Que fait l’outil aux contenus, aux savoirs, aux pratiques ?',700,115,'H4.1','r41'],
+['Posture éthique','heart','bd','Reconnaître et expliciter la contribution de l’IAG à sa production.','Sa responsabilité dans ses propres usages','Dimension des postures · épreuve de postures (T₀, Tf)','Ai-je reconnu la part de l’IAG dans ma production ?',120,390,'H4.2','r42'],
+['Éthique numérique','layers','nv','Examiner les conséquences de ses choix numériques sur les droits, l’équité et la protection des futurs apprenants.','Sa responsabilité envers les personnes concernées par ses choix','Choi · instrument de citoyenneté numérique','Quels effets mes choix auront-ils sur mes futurs apprenants ?',700,390,'H4.2','r42']];
+const sch=document.getElementById('sch'),frG=document.getElementById('frG'),frD=document.getElementById('frD');
+frG.innerHTML=FR.map((f,k)=>'<button class="nd" type="button" data-k="'+k+'" style="left:'+f[7]+'px;top:'+(f[8]-35)+'px">'+ic(f[1],'lg '+f[2])+'<b>'+f[0]+'</b></button>').join('');
+function frSel(k){const f=FR[k];sch.classList.add('sel');
+frG.querySelectorAll('.nd').forEach((b,j)=>b.classList.toggle('on',j==k));
+sch.querySelectorAll('.sp').forEach((s,j)=>s.classList.toggle('on',j==k));
+['r41','r42'].forEach(r=>{const on=f[10]===r;document.getElementById(r).classList.toggle('on',on);document.getElementById('t'+r.slice(1)).classList.toggle('on',on);});
+const partner=FR.findIndex((g,j)=>j!=k&&g[10]&&g[10]===f[10]);
+frD.classList.toggle('o',f[2]==='bd');frD.classList.remove('in');void frD.offsetWidth;
+frD.innerHTML='<div class="row">'+ic(f[1],f[2])+'<p class="dt">'+f[0]+'</p></div><p class="qq">« '+f[6]+' »</p><div><p class="lb">Manifestation possible</p><p>'+f[3]+'</p></div><div><p class="lb">Objet du jugement</p><p><b>'+f[4]+'</b></p></div><div class="row" style="flex-wrap:wrap;gap:8px"><span class="chip">'+f[5]+'</span><span class="chip o">'+(partner>=0?f[9]+' · associée à : '+FR[partner][0].toLowerCase():'H3 · finalité évaluée à T₀ et Tf')+'</span></div>';
+frD.classList.add('in');}
+frG.addEventListener('click',e=>{const b=e.target.closest('.nd');if(b)frSel(+b.dataset.k);});frSel(0);
+/* Articulation */
+const SV={gear:'<circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/>',layers:'<path d="M12 3l9 5-9 5-9-5zM3 12.5l9 5 9-5M3 16.5l9 5 9-5"/>',bolt:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',cycle:'<path d="M19.5 12a7.5 7.5 0 0 1-13 5.1M4.5 12a7.5 7.5 0 0 1 13-5.1M17.5 3.5v3.4h-3.4M6.5 20.5v-3.4h3.4"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/>',net:'<circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="18" r="2.5"/><circle cx="19" cy="18" r="2.5"/><path d="M10.8 7.2L6.2 15.8M13.2 7.2l4.6 8.6M7.5 18h9"/>',brain:'<path d="M12 5.5C11 3.7 7.6 3.8 7 6.3 4.8 6.5 3.8 9 5 10.7c-1.7 1.1-1.5 4 .4 4.9-.1 2.4 2.6 3.8 4.7 2.6.6.9 1.2 1.3 1.9 1.4V5.5zM12 5.5c1-1.8 4.4-1.7 5 .8 2.2.2 3.2 2.7 2 4.4 1.7 1.1 1.5 4-.4 4.9.1 2.4-2.6 3.8-4.7 2.6-.6.9-1.2 1.3-1.9 1.4"/>',cal:'<rect x="4" y="5.5" width="16" height="14" rx="2.5"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4M9 14.5l2 2 4-4"/>',search:'<circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5.5 5.5"/>',sliders:'<path d="M4 7h16M4 12h16M4 17h16"/><circle cx="9" cy="7" r="2" fill="#fff"/><circle cx="15" cy="12" r="2" fill="#fff"/><circle cx="8" cy="17" r="2" fill="#fff"/>'};
+const ART=[
+{h:'Giordan (1993)',m:'Modèle allostérique',note:'Transposition pédagogique proposée, non phases originales du modèle',it:[['gear','Conditions didactiques','','Ce que le dispositif organise : situations, ressources, consignes et étayage. C’est le levier de conception de la chercheuse-conceptrice.'],['layers','Conceptions initiales','','Ce que l’étudiant pense déjà de l’IAG, de la tâche et du savoir en jeu ; les nouvelles connaissances se construisent à partir d’elles, et parfois contre elles.'],['bolt','Confrontation','b','Mise à l’épreuve des conceptions : contradiction, données, pairs, réponse générée discutable. Les situations avec et sans confrontation sont comparées (H2.1).'],['cycle','Déconstruction – reconstruction','b','Réorganisation des conceptions lorsque la confrontation a fait apparaître leurs limites.']]},
+{h:'Efklides (2011)',m:'Modèle MASRL',sub:'Metacognitive and Affective Model of Self-Regulated Learning',it:[['user','Niveau de la personne','','Connaissances, croyances et dispositions relativement stables que l’étudiant apporte à la tâche.'],['net','Niveau de l’interaction tâche-personne','','Ce qui se joue pendant la tâche, au moment où l’étudiant travaille avec l’IAG.'],['brain','Expériences métacognitives : jugements de difficulté et de confiance','b','Ce que l’étudiant ressent de sa tâche. Une réponse générée fluide peut ne pas susciter le doute qu’elle mériterait. Recueillies par un questionnaire court et par la confiance déclarée aux TIR (calibrage, H3.2).']]},
+{h:'Pintrich (2000)',m:'Modèle de l’apprentissage autorégulé',it:[['cal','Anticipation, planification et activation','','Fixer des buts, décider de ce que l’on confie à l’IAG et de ce que l’on fait soi-même.'],['search','<u>Monitoring</u>','b','Surveiller sa compréhension et la qualité de ce qui est produit. Indicateur central de la régulation cognitive (H2, H3.1).'],['sliders','<u>Contrôle</u>','b','Ajuster sa démarche : reformuler, vérifier, reprendre soi-même une partie du travail (H2, H3.1).'],['cycle','Réaction-réflexion','','Évaluer après coup sa manière de travailler avec l’IAG ; ce qui en ressort nourrit la planification de la séquence suivante.']]}];
+const ARL=['Peut susciter','Peut informer'],ARD=['Les situations de confrontation <b>peuvent susciter</b> des expériences métacognitives (difficulté, doute, baisse de confiance).','Ces expériences <b>peuvent informer</b> le monitoring et déclencher le contrôle : c’est le passage du ressenti à la régulation.'];
+const LOOPD='La réaction-réflexion conduit au <b>réexamen des conceptions et des stratégies</b>, qui renvoie aux conditions didactiques : c’est le point d’appui de la reconception du dispositif entre deux séquences (H5).';
+const STEPS=[['Vue d’ensemble','Une proposition d’articulation : les relations entre conditions didactiques, expériences métacognitives et régulation sont à investiguer, non une causalité démontrée. Cliquez sur un élément ou suivez les étapes 1 à 4.'],['Étape 1 · Giordan','Le dispositif crée les conditions d’une confrontation entre les conceptions initiales de l’étudiant et ce que la situation lui oppose.'],['Étape 2 · Efklides','La confrontation '+'peut susciter des expériences métacognitives : l’étudiant éprouve une difficulté ou révise sa confiance.'],['Étape 3 · Pintrich','Ces expériences peuvent informer le monitoring et déclencher le contrôle de la démarche.'],['Étape 4 · Boucle',LOOPD]];
+const artE=document.getElementById('art'),artD=document.getElementById('artD'),artS=document.getElementById('articulation');
+const arw=k=>'<div class="ar" data-ar="'+k+'"><span class="lab">'+ARL[k]+'</span><svg viewBox="0 0 84 30"><path class="ln" d="M4 15h66M62 6l12 9-12 9"/><circle class="dot" cx="8" cy="15" r="5"/></svg></div>';
+artE.innerHTML=ART.map((c,ci)=>(ci?arw(ci-1):'')+'<div class="mc" data-c="'+ci+'"><div class="mh">'+c.h+'</div><div class="mm">'+c.m+'</div>'+(c.sub?'<p class="msub">'+c.sub+'</p>':'')+c.it.map((x,j)=>'<button class="it '+x[2]+'" type="button" data-it="'+ci+'-'+j+'"><svg viewBox="0 0 24 24">'+SV[x[0]]+'</svg><span>'+x[1]+'</span></button>').join('')+(c.note?'<p class="mnote">('+c.note+')</p>':'')+'</div>').join('');
+function artShow(k,txt){artD.classList.remove('in');void artD.offsetWidth;artD.innerHTML='<span class="k">'+k+'</span><p>'+txt+'</p>';artD.classList.add('in');}
+function clearLit(){artS.querySelectorAll('.lit').forEach(x=>x.classList.remove('lit'));artS.querySelectorAll('.it.on,.ll.on').forEach(x=>x.classList.remove('on'));}
+function step(n){clearLit();artS.querySelectorAll('.steps .btn').forEach(b=>b.classList.toggle('on',+b.dataset.st===n));
+artS.classList.toggle('stg',n>0);
+if(n>=1&&n<=3){artE.querySelector('[data-c="'+(n-1)+'"]').classList.add('lit');if(n>1)artE.querySelector('[data-ar="'+(n-2)+'"]').classList.add('lit');}
+if(n===4){document.getElementById('loopE').classList.add('lit');artE.querySelector('[data-c="0"]').classList.add('lit');artE.querySelector('[data-c="2"]').classList.add('lit');}
+artShow(STEPS[n][0],STEPS[n][1]);}
+artS.querySelector('.steps').addEventListener('click',e=>{const b=e.target.closest('.btn');if(b)step(+b.dataset.st);});
+artS.addEventListener('click',e=>{const b=e.target.closest('[data-it]');if(!b)return;clearLit();artS.classList.remove('stg');artS.querySelectorAll('.steps .btn').forEach(x=>x.classList.remove('on'));b.classList.add('on');
+if(b.dataset.it==='loop'){artShow('Boucle',LOOPD);return;}const[ci,j]=b.dataset.it.split('-').map(Number);const x=ART[ci].it[j];artShow(ART[ci].h.split(' ')[0],'<b>'+x[1].replace(/<\/?u>/g,'')+'.</b> '+x[3]);});
+artE.addEventListener('mouseover',e=>{const a=e.target.closest('.ar');if(a){artShow(ARL[+a.dataset.ar],ARD[+a.dataset.ar]);}});
+step(0);
+/* TPACK */
+const AP=[['bulb','Né de la conception','Koehler et Mishra (2005)','Le modèle est issu de situations de design : des enseignants concevant ensemble des cours, ce qui en fait d’emblée un cadre lié à la conception.'],
+['clipboard','Outil de planification','Harris, Mishra et Koehler (2009)','Il a été décliné en outil de planification de l’enseignement, à partir des types d’activités d’apprentissage.'],
+['target','Évaluation d’artefacts','Harris, Grandgenett et Hofer (2010)','Il a été appliqué à l’évaluation de plans de cours, c’est-à-dire d’artefacts de conception : l’appui le plus direct de notre usage.'],
+['users','Construit en situation de design','Koh et al. (2014) ; Koh et Chai (2016)','Le TPACK se développe et s’observe dans l’activité de conception elle-même.'],
+['brain','Étendu à l’IA générative','Mishra, Warr et Islam (2023) ; Celik (2023)','Le cadre a été prolongé aux technologies d’IA générative, ce qui permet d’y inscrire l’IAG du dispositif.']];
+ICONS.bulb='<path class="f" d="M12 3a6 6 0 0 0-3.5 10.9V16h7v-2.1A6 6 0 0 0 12 3z"/><path class="p" d="M12 3a6 6 0 0 0-3.5 10.9V16h7v-2.1A6 6 0 0 0 12 3zM9.5 19h5M10.5 21.5h3"/>';
+const apG=document.getElementById('apG'),apD=document.getElementById('apD');
+apG.innerHTML=AP.map((a,k)=>'<button class="apc pop" style="--i:'+(5+k)+'" type="button" data-k="'+k+'"><span class="n">'+(k+1)+'</span>'+ic(a[0],'lg '+(k%2?'bd':'nv'))+'<b>'+a[1]+'</b><i>'+a[2]+'</i></button>').join('');
+const DF=['<b>Cadre de conception.</b> TPACK guide l’articulation du contenu (pensée critique, citoyenneté numérique), de la pédagogie (confrontation, étayage) et de la technologie (IAG, HyFlex) dans chaque séquence.','<b>Grille d’analyse.</b> La grille TPACK est appliquée avant l’intervention, à chaque transition F₁′ à F₅′ et au bilan : la variation du score de cohérence entre configurations est une variable de H5.1 et de H5.2. L’objet évalué est le dispositif, non la chercheuse.'];
+function apShow(h){apD.classList.remove('in');void apD.offsetWidth;apD.innerHTML='<p>'+h+'</p>';apD.classList.add('in');}
+apG.addEventListener('click',e=>{const b=e.target.closest('.apc');if(!b)return;apG.querySelectorAll('.apc').forEach(x=>x.classList.toggle('on',x===b));const a=AP[+b.dataset.k];apShow('<b>'+a[1]+'</b> · <i>'+a[2]+'</i> — '+a[3]);});
+document.getElementById('tpack').addEventListener('click',e=>{const b=e.target.closest('.dfc');if(!b)return;apG.querySelectorAll('.apc').forEach(x=>x.classList.remove('on'));apShow(DF[+b.dataset.df]);});
+apShow('Cliquez sur un appui ou sur une fonction pour en voir le détail.');
+/* Questions et hypothèses */
+const Q=[
+{q:'Dans quelle mesure les caractéristiques académiques des étudiants et leurs expériences antérieures de l’IAG sont-elles associées à leurs postures initiales face à l’IAG ?',h:'Les postures initiales des étudiants face à l’IAG varient en fonction de leurs caractéristiques académiques et de leurs expériences antérieures de l’IAG.',st:'Exploratoire relationnelle',s:[['H1.1','Les postures initiales varient selon les caractéristiques académiques.','diagnostique exploratoire'],['H1.2','Les postures initiales varient selon les expériences antérieures de l’IAG.','diagnostique exploratoire'],['H1.3','Les écarts selon les caractéristiques académiques varient selon les expériences antérieures.','croisement exploratoire']],u:'Étudiant · enquête diagnostique (six masters)'},
+{q:'Dans quelle mesure les situations de confrontation et le retrait progressif de l’étayage influencent-ils la mobilisation de la régulation cognitive des étudiants, en fréquence et en autonomie ?',h:'La mobilisation de la régulation cognitive est plus élevée dans les situations avec confrontation que sans confrontation, et elle devient plus autonome au fil des séquences.',st:'Explicative',s:[['H2.1','Les situations avec confrontation augmentent la fréquence de la mobilisation de la régulation cognitive.','analyse centrale'],['H2.2','Le retrait progressif de l’étayage augmente l’autonomie de cette mobilisation.','analyse secondaire'],['H2.3','La combinaison des deux augmente la mobilisation dans son ensemble, en fréquence et en autonomie.','croisement exploratoire']],u:'Situations répétées au sein des étudiants · F₁ à F₆'},
+{q:'Dans quelle mesure la mobilisation de la régulation cognitive et le calibrage métacognitif des étudiants sont-ils associés à la progression de leurs compétences de pensée critique ?',h:'Plus les étudiants mobilisent la régulation cognitive et plus leur calibrage métacognitif s’améliore au cours des séquences, plus leurs compétences de pensée critique progressent.',st:'Corrélationnelle à visée explicative',s:[['H3.1','Plus la régulation est mobilisée, plus la pensée critique progresse entre T₀ et Tf.','analyse centrale'],['H3.2','Plus le calibrage s’améliore, plus la pensée critique progresse entre T₀ et Tf.','analyse centrale'],['H3.3','L’association H3.1 est plus forte lorsque le calibrage s’améliore.','croisement exploratoire']],u:'Trajectoire individuelle · indice de mobilisation (F₁–F₆), pente de l’erreur absolue (TIR₁–TIR₆)'},
+{q:'Dans quelle mesure l’évolution des dimensions métacognitive et éthique des postures face à l’IAG est-elle associée à la progression de la citoyenneté numérique des étudiants ?',h:'Plus les dimensions métacognitive et éthique des postures progressent entre T₀ et Tf, plus la résistance critique et l’éthique numérique progressent.',st:'Corrélationnelle à visée explicative',s:[['H4.1','Plus la dimension métacognitive progresse, plus la résistance critique progresse.','analyse centrale'],['H4.2','Plus la dimension éthique progresse, plus l’éthique numérique progresse.','analyse centrale'],['H4.3','Leur progression conjointe s’associe à celle du score composite de citoyenneté numérique.','croisement exploratoire']],u:'Trajectoire individuelle · scores finaux ajustés sur les niveaux initiaux'},
+{q:'Comment la régulation cognitive des étudiants et la reconception du dispositif HyFlex s’influencent-elles mutuellement au fil des transitions interséquentielles ?',h:'Au fil des transitions interséquentielles, la régulation cognitive des étudiants et la reconception du dispositif HyFlex se transforment mutuellement.',st:'Systémique et récursive',s:[['H5.1','L’intégration des données de régulation dans la reconception améliore la cohérence du dispositif à la transition suivante.','analyse processuelle'],['H5.2','L’amélioration de la cohérence s’accompagne du réinvestissement des stratégies dans la séquence suivante.','analyse processuelle'],['H5.3','Le réinvestissement oriente les décisions de reconception de la transition suivante.','analyse processuelle']],u:'Transition · F₁′ à F₅′ (non des réplications par étudiant)'}];
+const QV=[
+{vi:['Caractéristiques académiques : master, domaine de formation antérieur','Expériences antérieures de l’IAG : formation, ancienneté, fréquence d’usage'],vd:['Scores aux quatre dimensions des postures initiales : instrumentale, cognitive, métacognitive, éthique'],ins:['Questionnaire diagnostique (15 questions)','Volet de contextualisation à T₀'],mod:'DEC (2025), Long et Magerko (2020), Facione, Choi'},
+{vi:['Type de situation : avec ou sans confrontation','Degré d’étayage : retrait progressif au fil des séquences'],vd:['Fréquence de la mobilisation de la régulation cognitive','Autonomie de cette mobilisation'],ins:['Grille d’observation (Pintrich)','Traces et historiques de prompts','Microjournaux, questionnaire court','Entretiens (après F₃, après Tf)'],mod:'Giordan, Pintrich, Efklides'},
+{vi:['Indice de mobilisation de la régulation (fréquence et autonomie, F₁ à F₆)','Évolution du calibrage métacognitif (pente de l’erreur absolue, TIR₁ à TIR₆)'],vd:['Progression des compétences de pensée critique (T₀ → Tf)'],ins:['Tâches de performance parallèles (T₀, Tf)','TIR₁ à TIR₆ et jugements de confiance','Indices de Schraw : erreur absolue, biais'],mod:'Pintrich, Efklides, Schraw, Facione'},
+{vi:['Évolution de la dimension métacognitive des postures (T₀ → Tf)','Évolution de la dimension éthique des postures (T₀ → Tf)'],vd:['Résistance critique','Éthique numérique','Score composite de citoyenneté numérique (H4.3)'],ins:['Épreuve de postures (T₀, Tf)','Instrument de citoyenneté numérique adapté de Choi et al. (2017)'],mod:'DEC, Choi, Facione'},
+{vi:['Degré d’intégration des données de régulation dans la reconception','Cohérence du dispositif (grilles TPACK et allostérique), F₁′ à F₅′'],vd:['Cohérence du dispositif à la transition suivante (H5.1)','Réinvestissement des stratégies de régulation (H5.2), qui oriente à son tour la reconception (H5.3)'],ins:['Grilles TPACK et allostérique','Journal de conception','Matrice de traçabilité F₁′ à F₅′'],mod:'TPACK, Giordan, Beatty, Quintin et Depover, van den Akker'}];
+const ul=a=>'<ul>'+a.map(v=>'<li>'+v+'</li>').join('')+'</ul>';
+function qPanel(k){const x=Q[k],v=QV[k];return '<div class="hcard"><div class="row" style="justify-content:space-between;flex-wrap:wrap;gap:8px"><span class="hn">H'+(k+1)+'</span><span class="row" style="gap:8px;flex-wrap:wrap"><span class="chip o">'+x.st+'</span><span class="chip">Unité : '+x.u+'</span></span></div><p>'+x.h+'</p></div>'
++'<div class="vars"><div class="vbx vi"><p class="vt">Variables indépendantes</p>'+ul(v.vi)+'</div><div class="varr"><svg viewBox="0 0 46 24"><path d="M3 12h34M31 5l8 7-8 7"/></svg></div><div class="vbx vd"><p class="vt">Variables dépendantes</p>'+ul(v.vd)+'</div></div>'
++'<div class="sub">'+x.s.map((s,j)=>'<div class="card '+(j%2?'br':'bl')+'"><div class="st"><b style="font-family:var(--display);font-weight:400;font-size:19px;color:var(--brown)">'+s[0]+'</b><span class="chip'+(s[2].includes('exploratoire')?' g':s[2].includes('secondaire')?' o':'')+'">'+s[2]+'</span></div><p>'+s[1]+'</p></div>').join('')+'</div>'
++'<div class="insm"><div><p class="vt">Instruments</p><div class="chs2">'+v.ins.map(x=>'<span class="chip">'+x+'</span>').join('')+'</div></div><div><p class="vt">Modèles mobilisés</p><p class="mods">'+v.mod+'</p></div></div>'+(false?'<p class="qhint">H5 est examinée à l’échelle des cinq transitions, et non des étudiants : les décisions de reconception sont communes à la cohorte.</p>':'');}
+
+/* Problématique : questions cliquables */
+const LV=['Conditions initiales','Processus situés','Évolutions individuelles','Évolutions individuelles','Niveau transversal'],LVS=['parcours et expériences de l’IAG','confrontation, étayage et régulation cognitive','régulation, calibrage et pensée critique','postures et citoyenneté numérique','régulation et reconception du dispositif'];
+const lvG=document.getElementById('lvG'),qx=document.getElementById('qx'),qxv=document.getElementById('qxv');let qxk=0;
+lvG.innerHTML=Q.map((x,k)=>'<button class="lq a" style="--i:'+(8+k)+'" type="button" data-k="'+k+'"><span class="qn">Q'+(k+1)+'</span><p class="eyebrow" style="font-size:14px">'+LV[k]+'</p><p>'+LVS[k]+'</p><span class="go">Hypothèse H'+(k+1)+'</span></button>').join('');
+function qxOpen(k){qxk=(k+5)%5;const b=lvG.children[qxk];const r=b.getBoundingClientRect(),sr=stage.getBoundingClientRect(),sc=sr.width/1600;
+qx.style.transformOrigin=((r.left+r.width/2-sr.left)/sc-34)+'px '+((r.top-sr.top)/sc-24)+'px';
+document.getElementById('qxh').innerHTML='<span class="qn">Q'+(qxk+1)+'</span><p><small>'+LV[qxk]+'</small>'+Q[qxk].q+'</p>';
+const qb=document.getElementById('qxb');qb.innerHTML=qPanel(qxk);qb.classList.remove('in');void qb.offsetWidth;qb.classList.add('in');
+qx.classList.remove('on');void qx.offsetWidth;qx.classList.add('on');qxv.classList.add('on');}
+function qxClose(){qx.classList.remove('on');qxv.classList.remove('on');}
+lvG.addEventListener('click',e=>{const b=e.target.closest('.lq');if(b)qxOpen(+b.dataset.k);});
+document.getElementById('qxx').onclick=qxClose;qxv.onclick=qxClose;
+document.getElementById('qxp').onclick=()=>qxOpen(qxk-1);document.getElementById('qxs').onclick=()=>qxOpen(qxk+1);
+
+
+/* Devis */
+const F=[['F₁','Modalité','Choix argumenté d’une modalité de formation adaptée à un contexte pédagogique, fondé sur le public, les finalités, les conditions d’accès et les fondements théoriques étudiés.','Axe I · fondements et modèles de formation numérique'],['F₂','Audit','Audit technopédagogique comparatif de solutions numériques éducatives.','Axe II · environnements numériques et évaluation des technologies'],['F₃','Tutorat','Protocole d’accompagnement articulant tutorat humain et système tutoriel intelligent, à partir d’un arbitrage argumenté sur les fonctions confiées à chacun.','Axe III · médiation et accompagnement · suivi d’un premier entretien d’explicitation'],['F₄','Activités','Co-conception et révision critique d’activités et de modalités d’évaluation alignées, avec l’assistance de l’IAG.','Axe IV · design pédagogique et scénarisation'],['F₅','Mini-atelier','Conception, animation en présentiel, évaluation et régulation d’un mini-atelier intégrant l’IAG.','Axe V · animation, évaluation et régulation'],['F₆','Prototype','Co-conception, expérimentation et révision d’un prototype d’outil pédagogique numérique avec l’IAG, notamment par vibe coding.','Axe VI · innovation et conception technopédagogique responsable']];
+let tl='<div class="tn t">T₀<small>prétest</small></div>';
+F.forEach((f,k)=>{tl+='<div class="tc"></div><button class="tn f" type="button" data-k="'+k+'">'+f[0]+'<small>'+f[1]+' · TIR'+'₁₂₃₄₅₆'[k]+'</small></button>';if(k<5)tl+='<div class="tc"></div><div class="tn" style="padding:10px 8px">F'+'₁₂₃₄₅'[k]+'′<small>transition</small></div>';});
+tl+='<div class="tc"></div><div class="tn t">Tf<small>post-test</small></div>';
+const tlE=document.getElementById('tl');tlE.innerHTML=tl;
+function fSel(k){tlE.querySelectorAll('.tn.f').forEach((b,j)=>b.classList.toggle('on',j==k));const f=F[k];const fd=document.getElementById('fD');fd.classList.remove('in');void fd.offsetWidth;fd.classList.add('in');fd.innerHTML='<p class="bigF">'+f[0]+'<small>séquence '+(k+1)+' sur 6</small></p><p class="eyebrow" style="font-size:15px">'+f[3]+'</p><h3>'+f[1]+'</h3><p>'+f[2]+'</p><p style="font-size:16px">Chaque séquence reprend le cycle diagnostic, confrontation, déconstruction, reconstruction ; les critères construits sont réinvestis dans les suivantes.</p>';}
+tlE.addEventListener('click',e=>{const b=e.target.closest('.tn.f');if(b)fSel(+b.dataset.k);});fSel(0);
+
+/* Questionnaire (aperçu, renvois) */
+const FREQ=['Jamais ou presque','Parfois','Souvent','Toujours ou presque','Non applicable'],ACC=['Pas du tout d’accord','Plutôt pas d’accord','Plutôt d’accord','Tout à fait d’accord','Je ne sais pas'];
+const mc=(id,t,o,h)=>'<div class="fcard"><p class="fqt">'+t+' <b class="req">*</b></p><p class="fqh">'+(h||'Une seule réponse possible.')+'</p>'+o.map(x=>'<label class="fo"><input type="radio" name="'+id+'" value="'+x+'"><span>'+x+'</span></label>').join('')+'</div>';
+const cb=(id,t,o)=>'<div class="fcard"><p class="fqt">'+t+' <b class="req">*</b></p><p class="fqh">Plusieurs réponses possibles.</p>'+o.map(x=>'<label class="fo"><input type="checkbox" name="'+id+'"><span>'+x+'</span></label>').join('')+'</div>';
+const gr=(id,t,rows,sc)=>'<div class="fcard"><p class="fqt">'+t+' <b class="req">*</b></p>'+rows.map((r,k)=>'<div class="grow"><p>'+r+'</p><div class="gopts" style="grid-template-columns:repeat(5,1fr)">'+sc.map(s=>'<label class="gc"><input type="radio" name="'+id+'r'+k+'"><span>'+s+'</span></label>').join('')+'</div></div>').join('')+'</div>';
+const ta=(t,o)=>'<div class="fcard"><p class="fqt">'+t+(o?'':' <b class="req">*</b>')+'</p>'+(o?'<p class="fqh">Question facultative.</p>':'')+'<textarea rows="2" placeholder="Votre réponse"></textarea></div>';
+const sec=(t,h)=>'<div class="fsec"><p>'+t+'</p>'+(h?'<p class="h">'+h+'</p>':'')+'</div>';
+const Q6=cb('q6','Q6. De quelles formes de formation ou d’accompagnement aux usages de l’IAG avez-vous bénéficié jusqu’à présent ?',['Aucune formation ni aucun accompagnement','Enseignement universitaire consacré, entièrement ou partiellement, à l’IAG','Atelier ou formation complémentaire organisé par un établissement universitaire','Formation organisée par un organisme extérieur à l’université','Autoformation à partir de ressources structurées','Accompagnement informel par des enseignants ou des pairs','Autre']);
+const Q7=gr('q7','Q7. Dans quelle mesure êtes-vous d’accord avec les affirmations suivantes ?',['a. L’IAG peut produire des informations inexactes, même lorsqu’elles paraissent cohérentes.','b. Le fait qu’une réponse de l’IAG soit bien formulée suffit pour la considérer comme fiable.','c. La qualité des réponses de l’IAG dépend des consignes et des informations qu’on lui fournit.','d. Un travail réussi avec l’aide de l’IAG ne prouve pas que son auteur en maîtrise le contenu.'],ACC);
+const PG={
+p1:{s:sec('Section 1. Caractéristiques académiques et expériences antérieures'),b:'<div class="fcard ftitle"><p class="fname">Usages de l’intelligence artificielle générative dans les pratiques académiques</p><p class="fdesc">Chères étudiantes, chers étudiants,</p><p class="fdesc">Dans le cadre d’une recherche doctorale, nous menons une étude sur les représentations, les finalités d’usage et les modalités d’interaction des étudiants de première année de master avec l’IAG.</p><p class="fdesc">Participation libre et volontaire, interruption possible à tout moment ; loi n° 09-08. Ni nom ni adresse électronique ne sont demandés. Durée : 8 à 10 minutes.</p></div>'+mc('q1','Q1. Dans quel master êtes-vous actuellement inscrit(e) ?',['IFTEC – Université Mohammed Premier','IPM – Université Abdelmalek Essaâdi','ITPI – Université Mohammed V','التربية وهندسة التكوين – Université Moulay Ismaïl','IFDL – Université Hassan Ier','IFDC – Université Sultan Moulay Slimane'])+mc('q2','Q2. Quel est le domaine principal de votre formation antérieure ?',['Sciences de l’éducation et de la formation','Lettres, langues et linguistique','Sciences humaines et sociales','Sciences et technologies','Informatique et numérique','Économie et gestion','Autre'])+mc('q3','Q3. Avez-vous déjà utilisé un outil d’intelligence artificielle générative (ChatGPT, Claude, Gemini, Copilot, etc.) ?',['Oui, dans un contexte académique, éventuellement aussi en dehors.','Oui, exclusivement en dehors du contexte académique.','Non, jamais.'])},
+p2:{s:sec('Section 1 (suite)'),b:mc('q4','Q4. Depuis combien de temps utilisez-vous l’IAG ?',['Moins de trois mois','De trois à moins de six mois','De six mois à moins d’un an','D’un an à moins de deux ans','Deux ans ou plus'])+mc('q5','Q5. Depuis votre inscription dans votre master actuel, à quelle fréquence utilisez-vous, en moyenne, l’IAG dans vos activités académiques ?',['Jamais','Moins d’une fois par semaine','Une à plusieurs fois par semaine, sans atteindre une fréquence quotidienne','Une fois par jour en moyenne','Plusieurs fois par jour en moyenne'],'Une utilisation désigne une session de travail. Une seule réponse possible.')},
+p3:{s:sec('Section 1 (suite)'),b:Q6},
+p4:{s:sec('Section 2. Représentations et finalités d’usage'),b:Q7+gr('q8','Q8. Depuis votre inscription, à quelle fréquence utilisez-vous l’IAG pour les raisons suivantes ?',['a. Gagner du temps dans la réalisation d’une tâche.','b. Obtenir un contenu directement utilisable dans un travail universitaire.','c. Approfondir ma compréhension d’un concept ou d’un sujet.','d. Développer ma capacité à réaliser seul(e) une tâche similaire.'],FREQ)},
+p5:{s:sec('Section 3. Modalités d’interaction avec l’IAG','Référez-vous à vos pratiques depuis votre inscription. « Non applicable » si la situation ne s’est pas présentée.'),b:gr('q9','Q9. Lorsque vous formulez une demande à l’IAG…',['a. Lorsque la réponse ne me convient pas, je renouvelle ma demande sans chercher à préciser ce qui pose problème.','b. Je précise le résultat attendu.','c. Je fournis le contexte nécessaire à la tâche.','d. Je reformule ma demande lorsque la réponse ne me convient pas.'],FREQ)+gr('q10','Q10. Lorsque vous réalisez un travail universitaire avec l’IAG…',['a. Je formule mes propres idées avant de solliciter l’IAG.','b. Je compare les propositions de l’IAG à mes connaissances du sujet.','c. J’intègre des contenus générés sans en comprendre le raisonnement.','d. Je développe mon propre raisonnement à partir des pistes proposées.','e. J’examine les arguments sur lesquels reposent les propositions de l’IAG.','f. Je retiens une proposition parce qu’elle paraît cohérente, sans l’examiner davantage.','g. Je vérifie les informations factuelles auprès d’autres sources.','h. Je justifie par mes propres raisons les propositions que je retiens.'],FREQ)+gr('q11','Q11. Au cours de votre travail avec l’IAG…',['a. Avant de solliciter l’IAG, je décide des parties du travail que je réaliserai moi-même.','b. Je vérifie si je comprends le contenu que j’élabore avec elle.','c. Lorsque la réponse me satisfait, je poursuis sans vérifier si je l’ai comprise.','d. J’évalue ma capacité à poursuivre la tâche sans elle.','e. En cas de difficulté, je suis la démarche proposée par l’IAG sans me demander si elle convient à la tâche.','f. En cas de difficulté, je modifie ma façon de travailler.','g. En cas de difficulté, je reprends moi-même une partie du travail confiée à l’IAG.','h. En cas de difficulté, je m’interroge sur la manière dont mon usage de l’IAG a pu y contribuer.'],FREQ)+gr('q12','Q12. Lorsque vous utilisez l’IAG dans vos activités académiques…',['a. Je m’informe des règles qui encadrent l’usage de l’IAG dans le travail demandé.','b. Lorsque l’IAG contribue de manière substantielle à mon travail, je précise la nature de sa contribution.','c. Je reprends des contenus générés dans un travail sans en indiquer l’origine.','d. Avant de transmettre des informations à l’IAG, je vérifie que je suis autorisé(e) à le faire.','e. Je m’interroge sur les effets que des contenus générés pourraient avoir sur les personnes auxquelles ils sont destinés.','f. J’examine si les contenus générés véhiculent des stéréotypes ou des biais susceptibles de porter préjudice à certaines personnes.'],FREQ)},
+pc:{s:sec('Section 1. Formation antérieure et représentations de l’IAG'),b:Q6.replace(/name="q6"/g,'name="q6b"')+Q7.replace(/name="q7r/g,'name="q7br')},
+p6:{s:sec('Section 4. Mise en situation'),b:mc('q13','Q13. Dans le cadre d’un travail universitaire, vous sollicitez l’IAG pour approfondir un sujet. L’outil propose une réponse bien structurée, mais certains éléments contredisent votre compréhension initiale. Le délai de remise est proche.',['Consulter des ressources disciplinaires indépendantes afin d’examiner les éléments contradictoires.','Demander à l’IAG d’expliciter le raisonnement sur lequel repose sa réponse.','Intégrer la réponse proposée après quelques modifications de sa formulation.','Reprendre personnellement le raisonnement afin d’examiner ma compréhension initiale et la réponse générée.','Demander à l’IAG de reformuler les éléments qui me paraissent problématiques.','Autre'],'Laquelle adopteriez-vous en priorité ? Une seule réponse possible.')+ta('Q14. Pour quelles raisons privilégieriez-vous cette démarche ?')},
+p7:{s:sec('Section 5. Pour conclure'),b:ta('Q15. De quoi auriez-vous besoin pour développer des usages pertinents de l’IAG, tant dans vos pratiques académiques que dans les situations de formation que vous serez amené(e) à concevoir ?',1)},
+done:{s:'',b:'<div class="fcard ftitle"><p class="fname">Merci pour votre participation.</p><p class="fdesc"><i>Aperçu : aucune réponse n’a été envoyée.</i></p><button type="button" class="fbtn" data-reset="1">Recommencer l’aperçu</button></div>'}};
+const ORDER=['p1','p2','p3','p4','p5','pc','p6','p7'];
+const fsEl=document.getElementById('fs');let hist=['p1'];
+function val(n){const x=fsEl.querySelector('input[name="'+n+'"]:checked');return x?x.value:'';}
+const ans={};
+function nextOf(p){if(p==='p1')return ans.q3==='Non, jamais.'?'pc':'p2';if(p==='p2')return ans.q5==='Jamais'?'pc':'p3';if(p==='p5')return 'p6';if(p==='pc')return 'p6';if(p==='p7')return 'done';return ORDER[ORDER.indexOf(p)+1];}
+function render(){const p=hist[hist.length-1],g=PG[p];const path=hist.includes('pc')?'<p class="fpath">Parcours abrégé : renvoi appliqué</p>':'';const idx=['p1','p2','p3','p4','p5','p6','p7'].indexOf(p==='pc'?'p5':p)+1;
+fsEl.innerHTML=g.s+path+g.b+(p==='done'?'':'<div class="fnav">'+(hist.length>1?'<button type="button" class="fbtn g" data-nav="-1">Retour</button>':'')+'<button type="button" class="fbtn" data-nav="1">'+(p==='p7'?'Envoyer':'Suivant')+'</button><span class="fprog"><i style="width:'+(idx/7*100)+'%"></i></span><span class="fpn">Page '+idx+' sur 7</span></div>');
+Object.keys(ans).forEach(n=>{const x=fsEl.querySelector('input[name="'+n+'"][value="'+CSS.escape(ans[n])+'"]');if(x)x.checked=true;});fsEl.scrollTop=0;}
+fsEl.addEventListener('change',e=>{if(e.target.type==='radio'&&e.target.value)ans[e.target.name]=e.target.value;});
+fsEl.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.reset){hist=['p1'];Object.keys(ans).forEach(k=>delete ans[k]);render();return;}const d=+b.dataset.nav;if(d<0)hist.pop();else hist.push(nextOf(hist[hist.length-1]));render();});
+render();
+
+/* Plan */
+const PLAN=[{"n": "I", "t": "Fondements théoriques et conceptualisation des objets de recherche", "ch": [{"n": 1, "t": "Interactions humain-IAG : redistribution de l’activité cognitive et transformation du rapport au savoir", "s": ["Intelligence artificielle générative et transformations des environnements d’apprentissage", "De l’assistance instrumentale à la redistribution de l’activité cognitive", "Les interactions humain-IAG comme objet d’investigation éducative", "Du savoir utiliser au savoir juger : cadres de littératie de l’IA"]}, {"n": 2, "t": "Des conceptions aux postures : comprendre les dynamiques de transformation du rapport à l’IAG", "s": ["Les représentations et les conceptions comme objets didactiques", "Modèles du changement conceptuel : de la rupture à la transformation allostérique", "Le rapport au savoir comme composante des postures face à l’IAG", "Au-delà des pratiques déclarées : conceptualisation des postures face à l’IAG"]}, {"n": 3, "t": "Régulation cognitive et expériences métacognitives : mécanismes d’ajustement de l’activité intellectuelle", "s": ["Cognition, métacognition et autorégulation des apprentissages", "Modélisation des processus de régulation cognitive : de la mobilisation au réinvestissement des stratégies", "Expériences métacognitives et calibrage des jugements de confiance au regard des performances", "Étayage, retrait progressif et transfert de la régulation dans les interactions humain-IAG"]}, {"n": 4, "t": "Pensée critique et citoyenneté numérique : articulations entre jugement épistémique et responsabilité sociotechnique", "s": ["Fondements et conceptualisations de la pensée critique", "Développement de la pensée critique dans les interactions humain-IAG", "Citoyenneté numérique : fondements, dimensions et délimitation critique et éthique", "Articulations entre régulation cognitive, pensée critique et citoyenneté numérique"]}, {"n": 5, "t": "Ingénierie pédagogique des environnements d’apprentissage : fondements, régulation et conceptualisation de la coévolution", "s": ["Fondements, formalismes et logiques itératives de l’ingénierie pédagogique", "Modèles d’intégration technopédagogique et d’alignement des dispositifs", "Environnements hybrides et flexibles : le modèle HyFlex et l’équivalence des modalités", "Fondements conceptuels de l’ingénierie pédagogique coévolutive : conditions de l’interdépendance des transformations"]}]}, {"n": "II", "t": "Ingénierie du dispositif de formation : conception, scénarisation et reconception", "ch": [{"n": 6, "t": "Spécifier. Contextualisation du dispositif et formalisation des exigences de conception", "s": ["Contextualisation institutionnelle et curriculaire du dispositif", "Analyse du public et des besoins de formation : apports de l’enquête diagnostique", "Des finalités développementales aux objectifs de formation", "Formalisation des principes directeurs de conception"]}, {"n": 7, "t": "Architecturer. Architecture intégrée du dispositif : cohérence technopédagogique, didactique et environnementale", "s": ["Architecture technopédagogique : choix et justification du modèle TPACK", "Architecture didactique : choix et justification du modèle allostérique", "Structuration des compétences relatives à l’IAG", "Environnement HyFlex : choix des principes de Beatty et équivalence des modalités"]}, {"n": 8, "t": "Orienter. Concevoir les conditions de l’activité cognitive : articulation des processus sollicités et des compétences visées", "s": ["Situations de confrontation et régulation cognitive : choix et justification du modèle de Pintrich", "Expériences métacognitives dans l’activité pédagogique : choix et justification du modèle d’Efklides", "Situations de développement de la pensée critique : choix et justification du modèle de Facione", "Exigences de citoyenneté numérique critique : choix et justification du cadre de Choi"]}, {"n": 9, "t": "Scénariser. De l’intention pédagogique à l’activité située : scénarisation et cohérence multiniveau", "s": ["Scénarisation à l’échelle macro : architecture globale du parcours", "Scénarisation à l’échelle méso : dynamiques de transformation et retrait progressif de l’étayage", "Scénarisation à l’échelle micro : ingénierie des situations d’apprentissage", "Formalisation et mise en cohérence des scénarios pédagogiques"]}, {"n": 10, "t": "Reconcevoir. Concevoir un dispositif susceptible de se transformer : ingénierie de la régulation et de la reconception", "s": ["L’évaluation comme opérateur de régulation : recueil et intégration des données de régulation cognitive", "Le cycle heuristique comme principe d’organisation de la reconception", "La double dynamique de régulation : dispositif HyFlex et apprenants", "Entre stabilité et plasticité : formalisation et examen expert de l’architecture conjecturale initiale"]}]}, {"n": "III", "t": "Ingénierie du dispositif de recherche : justification des choix méthodologiques et opérationnalisation des construits", "ch": [{"n": 11, "t": "Architecture scientifique et opérationnalisation des relations postulées", "s": ["Positionnement scientifique et architecture de la recherche", "Déclinaison de la problématique en questions et objectifs de recherche", "Construction et justification des hypothèses de recherche", "Opérationnalisation de l’architecture relationnelle : matrice des variables et des relations"]}, {"n": 12, "t": "Investiguer des phénomènes en transformation : architecture méthodologique et temporalités de recherche", "s": ["La Design-Based Research comme cadre structurant de l’investigation", "Le suivi longitudinal intragroupe : architecture temporelle et menaces à la validité", "La méthodologie mixte comme principe de complémentarité", "Articulation des temporalités pédagogiques et scientifiques"]}, {"n": 13, "t": "Contextualiser l’investigation : terrain, population et posture du chercheur", "s": ["Terrain de l’enquête diagnostique et échantillonnage en deux phases", "Constitution du terrain d’investigation longitudinale", "Le chercheur-concepteur face aux exigences de distanciation scientifique", "Cadre éthique et conditions de production des données"]}, {"n": 14, "t": "Rendre les phénomènes observables : ingénierie des instruments de collecte et de mesure", "s": ["Instrumentation des postures, de la régulation cognitive et du calibrage métacognitif", "Instrumentation des compétences de pensée critique et de citoyenneté numérique", "Instrumentation des transformations du dispositif HyFlex : grilles TPACK, allostérique et environnementale ; relevés de la confrontation, de l’étayage et de la modalité", "Construction et examen de la qualité des instruments : jugement d’experts, mise à l’essai, validité et fiabilité"]}, {"n": 15, "t": "Traitement et intégration des données : conditions de rigueur de l’investigation empirique", "s": ["Organisation et calendrier de la collecte : préparation des instruments, cycles et moments de recueil", "Stratégies d’analyse quantitative : progression, covariables et effets de modération", "Stratégies de traitement et d’analyse qualitative", "Intégration méthodologique et analyse processuelle des interdépendances coévolutives"]}]}, {"n": "IV", "t": "Mise à l’épreuve empirique : dynamiques cognitives, développementales et ingénieriques", "ch": [{"n": 16, "t": "Configurations initiales des postures face à l’IAG et facteurs de différenciation", "s": []}, {"n": 17, "t": "De la confrontation à l’autonomisation : dynamiques situées et longitudinales de régulation cognitive", "s": []}, {"n": 18, "t": "Régulation cognitive, calibrage métacognitif et évolution du jugement critique", "s": []}, {"n": 19, "t": "Reconfiguration du rapport à l’IAG et évolution de la citoyenneté numérique critique", "s": []}, {"n": 20, "t": "Transformations du dispositif HyFlex et dynamiques de régulation cognitive : investigation des interdépendances coévolutives", "s": []}]}, {"n": "V", "t": "Des connaissances empiriques aux connaissances de conception : formalisation d’une ingénierie pédagogique coévolutive", "ch": [{"n": 21, "t": "Trajectoires de transformation : lecture intégrative des dynamiques individuelles et ingénieriques", "s": []}, {"n": 22, "t": "Intelligibilité des mécanismes observés : discussion théorique et systémique des résultats", "s": []}, {"n": 23, "t": "Réexamen empirique de l’architecture conjecturale et des mécanismes de conception", "s": []}, {"n": 24, "t": "Formalisation des principes d’ingénierie pédagogique coévolutive", "s": []}, {"n": 25, "t": "Modélisation d’une ingénierie pédagogique coévolutive des interactions humain-IAG", "s": []}]}];
+const EXTRA={16:['Caractérisation du contexte empirique de l’enquête diagnostique','Analyse multidimensionnelle des postures initiales','Caractéristiques académiques et différenciation des postures (H1.1)','Expériences antérieures et différenciation des postures (H1.2)'],17:['Caractérisation des situations et des manifestations de régulation','Confrontation et mobilisation de la régulation (H2.1)','Évolution de la mobilisation autonome (H2.2)','Dynamiques individuelles et collectives de régulation'],18:['Transformations des compétences de pensée critique','Mobilisation de la régulation et pensée critique (H3.1)','Calibrage métacognitif et pensée critique (H3.2)','Articulation des dynamiques cognitives, métacognitives et critiques'],19:['Analyse longitudinale des dimensions des postures','Transformations de la citoyenneté numérique','Posture métacognitive et résistance critique (H4.1)','Posture éthique et éthique numérique (H4.2)'],20:['Trajectoire de transformation du dispositif','Des données de régulation à la reconception (H5.1)','De la reconception au réinvestissement (H5.2)','Interdépendances récursives entre les deux régulations'],21:['Lecture transversale des trajectoires','Analyse intégrative des trajectoires individuelles','Trajectoires et configurations pédagogiques','Intégration des résultats aux différents niveaux'],22:['Résultats au regard des hypothèses','Mécanismes cognitifs et métacognitifs','Dynamiques développementales','Discussion systémique des transformations'],23:['Retour critique sur l’architecture conjecturale','Conditions technopédagogiques et didactiques','Mécanismes de régulation et de reconception','Reconfiguration de l’architecture conjecturale'],24:['Fondements de la production de connaissances ingénieriques','Principes relatifs à la conception','Principes relatifs à la régulation et à la reconception','Portée et contextualisation des connaissances'],25:['Fondements et statut du modèle','Architecture constitutive et relationnelle','Architecture dynamique et récursive','Portée, transférabilité et perspectives']};
+const stOf=n=>W.includes(n)?'w':E.includes(n)?'e':'';
+const STL={w:['première ébauche','n'],e:['matériaux','o'],'':['plan','g']};
+document.getElementById('planG').innerHTML=PLAN.map((P,k)=>'<button class="pc" type="button" data-p="'+k+'">'+ic(['book','layers','clipboard','search','cycle'][k],k%2?'bd':'nv')+'<span class="pt"><b class="pn">Partie '+P.n+'.</b> '+P.t+'<small>Chapitres '+P.ch[0].n+' à '+P.ch[P.ch.length-1].n+' · '+P.ch.filter(c=>W.includes(c.n)).length+' en première ébauche · cliquez pour le détail</small></span><span class="mini">'+P.ch.map(c=>'<i class="'+stOf(c.n)+'" title="Chapitre '+c.n+'"></i>').join('')+'</span></button>').join('');
+document.getElementById('pmHost').innerHTML=PLAN.map((P,k)=>'<div class="pm" id="pm'+k+'" role="dialog" aria-label="Partie '+P.n+'"><button class="pmx" type="button" aria-label="Fermer">×</button><h3 style="font-size:25px;padding-right:60px"><span class="pn" style="font-family:var(--display);font-weight:400;color:var(--brown)">Partie '+P.n+'.</span> '+P.t+'</h3><div class="chg">'+P.ch.map(c=>{const s=c.s.length?c.s:(EXTRA[c.n]||[]);const t=STL[stOf(c.n)];return '<div class="chc"><p class="cht"><b>Chapitre '+c.n+'</b><span class="chip '+t[1]+'">'+t[0]+'</span></p><p class="chn">'+c.t+'</p><ol class="secs">'+s.map((x,j)=>'<li><b>'+(j+1)+'.</b> '+x+'</li>').join('')+'</ol></div>';}).join('')+'</div></div>').join('');
+const closePm=()=>{document.querySelectorAll('.pm.on').forEach(m=>m.classList.remove('on'));const v=document.getElementById('qxv');if(v)v.classList.remove('on');const q=document.getElementById('qx');if(q)q.classList.remove('on');};
+document.getElementById('planG').addEventListener('click',e=>{const b=e.target.closest('.pc');if(!b)return;closePm();document.getElementById('pm'+b.dataset.p).classList.add('on');});
+document.getElementById('pmHost').addEventListener('click',e=>{if(e.target.closest('.pmx'))closePm();});
+
+/* Cases à cocher mémorisées */
+document.querySelectorAll('.ck input').forEach(i=>{try{i.checked=localStorage.getItem('ime-'+i.id)==='1';}catch(e){}i.addEventListener('change',()=>{try{localStorage.setItem('ime-'+i.id,i.checked?'1':'0');}catch(e){}});});
+
+/* Touche artistique : lettres, cadres, poussière */
+const lettrer=h=>{if(h.children.length)return;let k=0;h.innerHTML=h.textContent.split(/(\s+)/).map(w=>/^\s+$/.test(w)?w:'<span class="m">'+[...w].map(c=>'<span class="l" style="--k:'+(k++)+'">'+c+'</span>').join('')+'</span>').join('');};
+document.querySelectorAll('.slide h2:not(#probW),.cov h1').forEach(lettrer);
+const CAD='<svg class="cadre" viewBox="0 0 1576 876" aria-hidden="true"><path d="M30 2H1546Q1574 2 1574 30V846Q1574 874 1546 874H30Q2 874 2 846V30Q2 2 30 2z"/><path d="M40 12H1536Q1564 12 1564 40V836Q1564 864 1536 864H40Q12 864 12 836V40Q12 12 40 12z"/></svg>';
+document.querySelectorAll('.slide').forEach(s=>s.insertAdjacentHTML('afterbegin',CAD));
+{const cv=document.getElementById('poussiere'),cx=cv.getContext('2d');const R=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const P=Array.from({length:46},()=>({x:Math.random()*1600,y:Math.random()*900,r:.8+Math.random()*2.4,vx:(Math.random()-.5)*.25,vy:-.08-Math.random()*.25,a:Math.random()*Math.PI*2}));
+const draw=()=>{cx.clearRect(0,0,1600,900);for(const q of P){q.x+=q.vx;q.y+=q.vy;q.a+=.02;if(q.y<-10){q.y=910;q.x=Math.random()*1600;}if(q.x<-10)q.x=1610;if(q.x>1610)q.x=-10;
+const al=.25+.25*Math.sin(q.a);cx.beginPath();cx.fillStyle='rgba(194,101,42,'+al.toFixed(3)+')';cx.arc(q.x,q.y,q.r,0,7);cx.fill();}
+if(!R)requestAnimationFrame(draw);};draw();}
+/* Moteur */
+const stage=document.getElementById('stage'),slides=[...document.querySelectorAll('.slide')];let cur=0;
+const scale=()=>{const s=Math.min(innerWidth/1600,innerHeight/900);stage.style.transform='scale('+s+')';};
+function countUp(s){s.querySelectorAll('[data-count]').forEach(el=>{const t=+el.dataset.count,t0=performance.now();const step=n=>{const k=Math.min(1,(n-t0)/1300);el.textContent=Math.round(t*(1-Math.pow(1-k,3))).toLocaleString('fr-FR');if(k<1)requestAnimationFrame(step);};requestAnimationFrame(step);});}
+function show(i){closePm();i=Math.max(0,Math.min(slides.length-1,i));slides.forEach((s,k)=>{s.classList.toggle('active',k===i);s.classList.remove('play');});cur=i;const s=slides[i];void s.offsetWidth;s.classList.add('play');countUp(s);
+if(s.id==='cadre')placeNoyau();
+document.getElementById('count').textContent=(i+1)+' / '+slides.length;document.getElementById('progress').style.width=((i+1)/slides.length*100)+'%';try{history.replaceState(null,'','#'+s.id);}catch(e){}}
+const go=id=>{const k=slides.findIndex(s=>s.id===id);if(k>=0)show(k);};
+document.getElementById('somGrid').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)go(b.dataset.go);});
+document.getElementById('prev').onclick=()=>show(cur-1);document.getElementById('next').onclick=()=>show(cur+1);
+document.getElementById('fsb').onclick=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();}catch(e){}};
+const menu=document.getElementById('menu');document.getElementById('menuP').innerHTML='<h3>Aller à une diapositive</h3>'+slides.map((s,k)=>'<button type="button" data-k="'+k+'"><b>'+(k+1)+'</b>'+s.dataset.title+'</button>').join('');
+document.getElementById('mnu').onclick=()=>menu.classList.add('on');
+menu.addEventListener('click',e=>{const b=e.target.closest('button');if(b){show(+b.dataset.k);}menu.classList.remove('on');});
+const ilb=document.getElementById('imgLb'),ilbi=document.getElementById('imgLbImg');
+document.querySelectorAll('.figbox img').forEach(im=>im.addEventListener('click',()=>{ilbi.src=im.src;ilbi.alt=im.alt;ilb.classList.add('on');}));
+document.querySelectorAll('.ov').forEach(o=>o.addEventListener('click',e=>{if(e.target===o||e.target.classList.contains('x'))o.classList.remove('on');}));
+addEventListener('keydown',e=>{const tg=e.target&&e.target.tagName;if(tg==='TEXTAREA'||tg==='INPUT')return;
+const op=document.querySelector('.ov.on');if(op){if(e.key==='Escape')op.classList.remove('on');return;}
+if(document.querySelector('.pm.on,.qx.on')&&e.key==='Escape'){closePm();return;}
+if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();show(cur+1);}else if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();show(cur-1);}
+else if(e.key==='Home')show(0);else if(e.key==='End')show(slides.length-1);else if(e.key==='m'||e.key==='M')menu.classList.add('on');else if(e.key==='f'||e.key==='F')document.getElementById('fsb').click();});
+addEventListener('resize',scale);scale();
+const h=(location.hash||'').slice(1);const hk=slides.findIndex(s=>s.id===h);show(hk>=0?hk:0);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{placeNoyau();});
+}
+</script>
+</body>
+</html>
