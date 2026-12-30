@@ -540,6 +540,84 @@ h2{font-size:40px!important}
 <div class="foot"><span></span><span>Cliquez sur une séquence</span></div>
 </section>
 
+<!-- 12b · Scénarisation -->
+<style>
+#scenar{gap:12px;padding-bottom:84px}
+.sctabs{display:flex;gap:10px;align-items:center}
+.sctabs .btn{font-size:17px;padding:8px 20px}
+.scp{display:none;flex:1;min-height:0;flex-direction:column;gap:12px}
+.scp.on{display:flex;animation:up .45s cubic-bezier(.2,.8,.2,1) both}
+.prin{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.prin div{display:flex;gap:10px;align-items:center;background:rgba(255,255,255,.95);border:1px solid var(--line);border-radius:14px;padding:8px 12px}
+.prin p{font-size:16px;line-height:1.3}
+.flow{display:flex;align-items:flex-start;gap:0;padding:6px 0}
+.stp{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;background:none;border:0;cursor:pointer;font:inherit;color:inherit;text-align:center;padding:4px}
+.stp .cir{width:78px;height:78px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--display);font-size:32px;color:#fff;background:radial-gradient(circle at 30% 25%,#3460B8,#12286B);box-shadow:0 8px 18px rgba(18,40,107,.25);transition:transform .25s,box-shadow .25s}
+.stp:nth-of-type(even) .cir{background:radial-gradient(circle at 30% 25%,#C2652A,#7A3412)}
+.stp b{font-size:16.5px;line-height:1.2;color:var(--ink)}
+.stp small{font-size:13.5px;color:var(--brown);font-style:italic;line-height:1.2}
+.stp:hover .cir,.stp:focus-visible .cir{transform:scale(1.08)}
+.stp:focus-visible{outline:none}
+.stp.on .cir{box-shadow:0 0 0 6px rgba(122,52,18,.28),0 10px 22px rgba(18,40,107,.3);transform:scale(1.12)}
+.fa{width:40px;flex:none;align-self:flex-start;margin-top:36px;height:4px;background:repeating-linear-gradient(90deg,var(--brown) 0 8px,transparent 8px 14px);background-size:28px 4px;animation:flowx 1s linear infinite}
+.scd{display:grid;grid-template-columns:1.25fr 1fr;gap:16px;flex:1;min-height:0}
+.scd .card p{font-size:21px;line-height:1.5}
+.scd .card{justify-content:center;gap:14px}
+.scd h3{font-size:30px!important}
+.sqd .lb{font-size:14px!important;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--brown)}
+.sqd .card{justify-content:center;gap:14px}
+.sqd h3{font-size:30px!important}
+.hfx{display:flex;gap:10px;align-items:flex-start;background:#EEF3FC;border-radius:12px;padding:10px 14px}
+.hfx p{font-size:17px!important}
+.scd .lb{font-size:14px!important;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--brown)}
+.scd .in>*{animation:up .4s cubic-bezier(.2,.8,.2,1) both}
+.cbt{width:100%;border-collapse:separate;border-spacing:4px}
+.cbt th{font-size:14px;color:var(--navy);text-align:center}
+.cbt td{font-size:15px;text-align:center;border-radius:8px;padding:5px 4px}
+.cbt td.f{font-family:var(--display);color:var(--brown);background:transparent}
+.cbt td.av{background:#F6E9DF;color:var(--brown);font-weight:700}.cbt td.sa{background:#EEF3FC;color:var(--navy)}
+.seqw{position:relative;padding-top:34px}
+.etb{position:absolute;top:0;left:0;right:0;display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+.etb span{border-radius:999px;padding:5px 0;text-align:center;font-weight:700;font-size:15px;color:#fff}
+.etb span:nth-child(1){background:#12286B}.etb span:nth-child(2){background:#2B4C9A}.etb span:nth-child(3){background:#7A3412}
+.sqg{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+.sq{background:#fff;border:1px solid var(--line);border-top:6px solid var(--navy);border-radius:16px;padding:10px 12px;cursor:pointer;font:inherit;color:inherit;text-align:left;display:flex;flex-direction:column;gap:4px;box-shadow:0 8px 18px rgba(18,40,107,.08);transition:transform .2s}
+.sq:nth-child(even){border-top-color:var(--brown)}
+.sq:hover,.sq:focus-visible{transform:translateY(-4px);outline:none}
+.sq.on{box-shadow:0 0 0 3px rgba(122,52,18,.35),0 14px 28px rgba(18,40,107,.16);transform:translateY(-5px)}
+.sq .n{font-family:var(--display);font-size:30px;color:var(--brown);line-height:1}
+.sq b{font-size:18px;line-height:1.2;color:var(--ink)}
+.sq small{font-size:15px;color:#2B3446}
+.sqd{display:grid;grid-template-columns:1fr 1fr;gap:14px;flex:1;min-height:0}
+.sqd .card p{font-size:22px;line-height:1.5}
+.sqd .conf{border-left:7px solid var(--brown);background:linear-gradient(135deg,#F8EADF,#fff)}
+</style>
+<section class="slide" id="scenar" data-title="Scénarisation du module ITE">
+<div class="bg"></div>
+<div class="row a" style="justify-content:space-between"><div class="sh"><span class="ic lg bd" data-i="layers"></span><div><p class="eyebrow">Scénario pédagogique du module ITE · M122 · 15 semaines · 50 h</p><h2>Scénarisation du dispositif ITE-HyFlex</h2></div><span class="tip pop" style="--i:2"><span class="hand"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V10m0-.5V8a1.5 1.5 0 0 1 3 0v2m0 0a1.5 1.5 0 0 1 3 0v4a6 6 0 0 1-6 6h-1a6 6 0 0 1-5-2.7L4.5 14a1.5 1.5 0 0 1 2.5-1.6L9 15"/></svg></span>Cliquez sur les étapes</span></div>
+<div class="sctabs"><button class="btn on" type="button" data-sct="0">Trame commune</button><button class="btn" type="button" data-sct="1">Les six séquences</button></div></div>
+<div class="scp on" id="scp0">
+<div class="prin a" style="--i:1">
+<div><span class="ic sm nv" data-i="users"></span><p><b>Décision humaine d’abord</b> : déposée avant tout recours à l’IAG</p></div>
+<div><span class="ic sm bd" data-i="vs"></span><p><b>Deux situations comparables</b> : avec et sans confrontation planifiée</p></div>
+<div><span class="ic sm nv" data-i="route"></span><p><b>Retrait de l’étayage</b> : guidé, semi-guidé, puis autonome</p></div>
+<div><span class="ic sm bd" data-i="cycle"></span><p><b>Reconception</b> entre les séquences, F₁′ à F₅′</p></div>
+</div>
+<div class="flow a" style="--i:2" id="flow"></div>
+<div class="scd a" style="--i:3"><div class="card bl" id="stD"></div>
+<div class="card br"><p class="lb">Contrebalancement des conditions</p>
+<table class="cbt"><tr><th></th><th>F₁</th><th>F₂</th><th>F₃</th><th>F₄</th><th>F₅</th><th>F₆</th></tr>
+<tr><td class="f">A</td><td class="av">avec</td><td class="sa">sans</td><td class="av">avec</td><td class="sa">sans</td><td class="av">avec</td><td class="sa">sans</td></tr>
+<tr><td class="f">B</td><td class="sa">sans</td><td class="av">avec</td><td class="sa">sans</td><td class="av">avec</td><td class="sa">sans</td><td class="av">avec</td></tr></table>
+<p style="font-size:17.5px!important">Condition du <b>premier cas</b> de chaque séquence. Chaque étudiant vit six fois chaque condition ; durée, ressources et étayage sont identiques dans les deux conditions.</p><p class="lb">Épisodes de décision</p><p style="font-size:17.5px!important"><b>ED1 à ED4</b> (examen de la proposition, maintien ou révision) alimentent la comparaison entre conditions (H2.1) ; <b>ED5</b> et <b>ED6</b> documentent l’autonomie et le réinvestissement.</p></div></div>
+</div>
+<div class="scp" id="scp1">
+<div class="seqw"><div class="etb"><span>Guidé</span><span>Semi-guidé</span><span>Autonome</span></div><div class="sqg" id="sqg"></div></div>
+<div class="sqd" id="sqD"></div>
+</div>
+<div class="foot"><span></span><span>Scénario pédagogique · configuration initiale</span></div>
+</section>
+
 <!-- 14 · Questionnaire -->
 <style>
 .fwrap{flex:1;min-height:0;display:grid;grid-template-columns:1fr 390px 1fr;gap:36px;align-items:center}
@@ -755,7 +833,7 @@ const ic=(n,c)=>'<span class="ic '+(c||'')+'"><svg viewBox="0 0 24 24" aria-hidd
 document.querySelectorAll('[data-i]').forEach(e=>{e.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+(ICONS[e.dataset.i]||'')+'</svg>';});
 
 /* Sommaire */
-const SOM=[['avancement','chart','État d’avancement','Ce qui est rédigé, ce qui reste'],['problematique','target','Problématique et hypothèses','Q1 à Q5 cliquables : hypothèses, variables, instruments'],['cadre','link','Cadre théorique','Six modèles, Facione et Choi, d’usager à concepteur'],['articulation','brain','Noyau explicatif','Giordan, Efklides et Pintrich pas à pas'],['devis','calendar','Méthodologie','Devis, questionnaire diagnostique, TPACK'],['plan','book','Plan et suite','Vingt-cinq chapitres, prochaines étapes']];
+const SOM=[['avancement','chart','État d’avancement','Ce qui est rédigé, ce qui reste'],['problematique','target','Problématique et hypothèses','Q1 à Q5 cliquables : hypothèses, variables, instruments'],['cadre','link','Cadre théorique','Six modèles, Facione et Choi, d’usager à concepteur'],['articulation','brain','Noyau explicatif','Giordan, Efklides et Pintrich pas à pas'],['devis','calendar','Méthodologie et scénarisation','Devis, scénario du module ITE, questionnaire, TPACK'],['plan','book','Plan et suite','Vingt-cinq chapitres, prochaines étapes']];
 document.getElementById('somGrid').innerHTML=SOM.map((s,k)=>'<button class="card click a" style="--i:'+(k+1)+'" data-go="'+s[0]+'">'+ic(s[1],k%2?'bd':'nv')+'<p class="n">'+String(k+1).padStart(2,'0')+'</p><h3>'+s[2]+'</h3><p>'+s[3]+'</p></button>').join('');
 
 /* Avancement */
@@ -849,6 +927,29 @@ function apShow(h){apD.classList.remove('in');void apD.offsetWidth;apD.innerHTML
 apG.addEventListener('click',e=>{const b=e.target.closest('.apc');if(!b)return;apG.querySelectorAll('.apc').forEach(x=>x.classList.toggle('on',x===b));const a=AP[+b.dataset.k];apShow('<b>'+a[1]+'</b> · <i>'+a[2]+'</i> — '+a[3]);});
 document.getElementById('tpack').addEventListener('click',e=>{const b=e.target.closest('.dfc');if(!b)return;apG.querySelectorAll('.apc').forEach(x=>x.classList.remove('on'));apShow(DF[+b.dataset.df]);});
 apShow('Cliquez sur un appui ou sur une fonction pour en voir le détail.');
+/* Scénarisation */
+const ST=[['Décision initiale','Décider et justifier sans IAG ; déclarer sa confiance (1 à 5).','Individuelle ; formulaire Moodle','1. Diagnostic situé','Mêmes formulaires Moodle en salle, en synchrone et en asynchrone.'],
+['Examen de la proposition','Examiner la proposition fixe de l’IAG ; retenir, rejeter, maintenir ou réviser ; déclarer sa confiance et la difficulté perçue (1 à 5). Le second cas est traité dans l’autre condition, puis ED1 à ED4 sont verrouillés.','Individuelle ; formulaire Moodle','2. Confrontation','En asynchrone, la proposition de l’IAG ne s’affiche qu’après le dépôt de la décision initiale.'],
+['Échange entre pairs','Comparer les deux décisions après fermeture du recueil individuel ; formuler un principe de conception.','Trinômes (25 min), sous-groupes synchrones ou forum équivalent ; mise en commun','3–4. Déconstruction I et II','Trinômes en salle, sous-groupes synchrones ou forum de trinômes : même consigne, même durée.'],
+['Nouvelle contrainte','Mettre sa décision à l’épreuve d’une contrainte nouvelle.','Individuelle','5. Phase charnière','Identique dans les trois modalités (Moodle).'],
+['Production','Réaliser la production de la séquence, avec l’IAG de son choix.','Individuelle ; Atelier Moodle (F₁–F₄), forum (F₅), galerie (F₆)','6–7. Reconstruction I et II','Identique dans les trois modalités ; en F₅, l’animation se fait en présentiel.'],
+['Retours entre pairs','Commenter deux productions attribuées par rotation : un élément précis, une amélioration justifiée.','Individuelle ; Atelier, forum ou galerie','7. Reconstruction II','Identique dans les trois modalités (Moodle).'],
+['Bilan et TIR','Après les retours et la révision, compléter le microjournal (cinq questions), puis passer le TIR.','Microjournal à distance ; TIR individuel en présentiel supervisé (20 min)','8. Bilan réflexif et TIR','Le TIR se passe en salle, en présence de l’enseignante ; rattrapage supervisé en cas d’empêchement.']];
+const flow=document.getElementById('flow'),stD=document.getElementById('stD');
+flow.innerHTML=ST.map((s,k)=>(k?'<span class="fa"></span>':'')+'<button class="stp" type="button" data-k="'+k+'"><span class="cir">'+(k+1)+'</span><b>'+s[0]+'</b><small>'+s[3]+'</small></button>').join('');
+function stSel(k){flow.querySelectorAll('.stp').forEach((b,j)=>b.classList.toggle('on',j==k));const s=ST[k];stD.classList.remove('in');void stD.offsetWidth;stD.innerHTML='<p class="lb">Étape '+(k+1)+' sur 7 · '+s[3]+'</p><h3 style="font-size:26px">'+s[0]+'</h3><p>'+s[1]+'</p><p><b>Organisation :</b> '+s[2]+'</p><div class="hfx"><span class="ic sm nv"><svg viewBox="0 0 24 24">'+ICONS.globe+'</svg></span><p><b>Équivalence HyFlex :</b> '+s[4]+'</p></div>';stD.classList.add('in');}
+flow.addEventListener('click',e=>{const b=e.target.closest('.stp');if(b)stSel(+b.dataset.k);});stSel(0);
+const SQ=[['F₁','Choisir une modalité de formation','I','S2–S3 · 6 h 20','Guidé','Quelle modalité retenir (présentiel, distanciel, hybride ou HyFlex) pour un public, des objectifs et des conditions d’accès déterminés ?','Recommandation de l’IAG négligeant certaines contraintes d’accès ou caractéristiques du public.','Fiche de décision justifiée, avec un comparatif des quatre modalités.'],
+['F₂','Évaluer des technologies éducatives','II','S4–S5 · 6 h','Guidé','Comment sélectionner une solution numérique répondant aux besoins pédagogiques, technologiques et institutionnels d’un contexte de formation ?','Analyse comparative de l’IAG comportant des caractéristiques inexactes ou négligeant un critère déterminant.','Audit technopédagogique comparatif : grille d’audit, analyse comparative vérifiée, recommandation argumentée.'],
+['F₃','Arbitrer entre tutorat humain et STI','III','S6–S7 · 6 h · entretiens','Semi-guidé','Quelles fonctions d’accompagnement confier à un système tutoriel intelligent, et lesquelles réserver à l’intervention humaine ?','Protocole de l’IAG déléguant des fonctions sensibles (évaluation, soutien, décision pédagogique).','Protocole de tutorat, de suivi et de rétroaction, en deux versions successives.'],
+['F₄','Concevoir des activités alignées','IV','S8–S9 · 6 h','Semi-guidé','Comment concevoir, à partir des propositions de l’IAG, des activités alignées sur un objectif d’apprentissage précis ?','Activités générées formellement satisfaisantes, mais mal alignées, biaisées ou inadaptées au public.','Activités et évaluations initiales et révisées ; grille d’alignement ; justifications.'],
+['F₅','Concevoir et animer un mini-atelier','V','S10–S11 · 8 h · présentiel','Autonome','Comment concevoir et animer, auprès des pairs, une intervention intégrant l’IAG, puis réguler ses choix en situation ?','Retours standardisés de participants montrant un écart entre l’objectif d’un atelier et l’activité réalisée.','Scénario d’atelier et contribution identifiée ; animation ; évaluation formative ; examen des retours ; bilan réflexif et scénario ajusté.'],
+['F₆','Co-concevoir un outil par vibe coding','VI','S12–S14 · 11 h','Autonome','Comment co-concevoir avec l’IAG un outil pédagogique fiable, pertinent et responsable ?','Code fonctionnel ne satisfaisant pas certaines exigences pédagogiques, d’accessibilité ou de protection des données.','Besoin justifié et cahier des charges ; prototype en versions successives ; traces de tests ; autoévaluation ; portfolio final.']];
+const sqg=document.getElementById('sqg'),sqD=document.getElementById('sqD');
+sqg.innerHTML=SQ.map((s,k)=>'<button class="sq" type="button" data-k="'+k+'"><span class="n">'+s[0]+'</span><b>'+s[1]+'</b><small>Axe '+s[2]+' · '+s[3]+'</small></button>').join('');
+function sqSel(k){sqg.querySelectorAll('.sq').forEach((b,j)=>b.classList.toggle('on',j==k));const s=SQ[k];sqD.innerHTML='<div class="card bl"><p class="lb">'+s[0]+' · axe '+s[2]+' · étayage '+s[4].toLowerCase()+'</p><h3 style="font-size:25px">'+s[1]+'</h3><p><b>Problématique.</b> '+s[5]+'</p><p><b>Production.</b> '+s[7]+'</p><p><b>Volume.</b> '+s[3]+'</p></div><div class="card conf"><p class="lb">Confrontation planifiée</p><p style="font-size:24px!important;line-height:1.45">'+s[6]+'</p><p style="font-size:16px!important">L’autre cas de la séquence est traité sans confrontation planifiée ; les deux versions sont appariées en longueur, format, complexité et exigences de vérification.</p><p style="font-size:17px!important"><b>Évaluation.</b> TIR à l’ouverture de la séance suivante (20 min), production selon les critères de la matrice d’alignement.</p></div>';}
+sqg.addEventListener('click',e=>{const b=e.target.closest('.sq');if(b)sqSel(+b.dataset.k);});sqSel(0);
+document.querySelector('#scenar .sctabs').addEventListener('click',e=>{const b=e.target.closest('[data-sct]');if(!b)return;document.querySelectorAll('#scenar .sctabs .btn').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('#scenar .scp').forEach((p,j)=>p.classList.toggle('on',j==b.dataset.sct));});
 /* Questions et hypothèses */
 const Q=[
 {q:'Dans quelle mesure les caractéristiques académiques des étudiants et leurs expériences antérieures de l’IAG sont-elles associées à leurs postures initiales face à l’IAG ?',h:'Les postures initiales des étudiants face à l’IAG varient en fonction de leurs caractéristiques académiques et de leurs expériences antérieures de l’IAG.',st:'Exploratoire relationnelle',s:[['H1.1','Les postures initiales varient selon les caractéristiques académiques.','diagnostique exploratoire'],['H1.2','Les postures initiales varient selon les expériences antérieures de l’IAG.','diagnostique exploratoire'],['H1.3','Les écarts selon les caractéristiques académiques varient selon les expériences antérieures.','croisement exploratoire']],u:'Étudiant · enquête diagnostique (six masters)'},
