@@ -622,6 +622,22 @@ h2{font-size:40px!important}
 <style>
 .fwrap{flex:1;min-height:0;display:grid;grid-template-columns:1fr 390px 1fr;gap:36px;align-items:center}
 .fside{display:flex;flex-direction:column;gap:14px}
+.phone{cursor:zoom-in;transition:width .45s cubic-bezier(.2,.8,.2,1),height .45s cubic-bezier(.2,.8,.2,1),border-radius .45s}
+.zhint{position:absolute;left:50%;top:-40px;transform:translateX(-50%);white-space:nowrap;font:700 15px var(--sans);color:var(--brown);background:#fff;border:1.5px solid #E3A574;border-radius:999px;padding:4px 14px;box-shadow:0 6px 16px rgba(122,52,18,.15);animation:float 3s ease-in-out infinite;z-index:4}
+.tabx{display:none;position:absolute;top:-18px;right:-18px;z-index:6;border:0;border-radius:999px;background:var(--brown);color:#fff;font:700 16px var(--sans);padding:8px 16px;cursor:pointer;box-shadow:0 8px 18px rgba(122,52,18,.35)}
+.fwrap.tab{grid-template-columns:1fr}
+.fwrap.tab .fside{display:none}
+.fwrap.tab .phone{width:1180px;height:680px;border-radius:40px;padding:22px;cursor:default;justify-self:center}
+.fwrap.tab .pnotch{width:14px;height:14px;top:50%;left:9px;transform:translateY(-50%);border-radius:50%;background:#374151}
+.fwrap.tab .pscreen{border-radius:22px;padding:22px 60px 30px}
+.fwrap.tab .tabx{display:block}.fwrap.tab .zhint{display:none}
+.fwrap.tab .fname{font-size:26px!important}.fwrap.tab .fdesc{font-size:16px!important}
+.fwrap.tab .fsec p{font-size:18px!important}.fwrap.tab .fsec p.h{font-size:15px!important}
+.fwrap.tab .fqt{font-size:18px!important}.fwrap.tab .fqh{font-size:14.5px!important}
+.fwrap.tab .fo{font-size:16px}.fwrap.tab .grow p{font-size:16px!important}.fwrap.tab .gc span{font-size:13px}
+.fwrap.tab .fbtn{font-size:16px;padding:10px 24px}.fwrap.tab .fpn{font-size:13px}
+.fwrap.tab .pscreen textarea{font-size:16px}
+
 .fbox{background:rgba(255,255,255,.95);border:1px solid var(--line);border-left:6px solid var(--navy);border-radius:16px;padding:12px 16px;box-shadow:0 8px 20px rgba(18,40,107,.08)}
 .fbox.w{border-left-color:var(--orange)}
 .ftag{font-weight:700;color:var(--brown);font-size:17px;margin-bottom:6px}
@@ -667,7 +683,7 @@ h2{font-size:40px!important}
 <div class="fbox"><p class="ftag">Ce qu’il mesure</p><ul class="flist"><li><b>Q1–Q6</b> · caractéristiques et expériences (V1, V2)</li><li><b>Q7</b> · représentations (4)</li><li><b>Q8</b> · finalités d’usage (4)</li><li><b>Q9</b> · posture instrumentale (4)</li><li><b>Q10</b> · posture cognitive (8)</li><li><b>Q11</b> · posture métacognitive (8)</li><li><b>Q12</b> · posture éthique (6)</li><li><b>Q13–Q14</b> · mise en situation et justification</li><li><b>Q15</b> · besoins (facultative)</li></ul></div>
 <div class="fbox w"><p class="ftag">Choix d’échelle</p><p style="font-size:16px">Quatre niveaux sans point médian (Jamais ou presque → Toujours ou presque), « Non applicable » et « Je ne sais pas » traités comme données manquantes. Items inversés répartis dans chaque bloc.</p></div>
 </div>
-<div class="phone"><div class="pnotch"></div><div class="pscreen" id="fs"></div></div>
+<div class="phone" id="fphone" title="Cliquez pour agrandir en format tablette"><button type="button" class="tabx" id="tabx">Réduire ✕</button><span class="zhint">⤢ Cliquer pour agrandir</span><div class="pnotch"></div><div class="pscreen" id="fs"></div></div>
 <div class="fside">
 <div class="fbox"><p class="ftag">Branchement</p><ul class="flist"><li><b>Q3 = Non, jamais</b> → Q6, Q7, puis Q13–Q15</li><li><b>Q5 = Jamais</b> → Q6, Q7, puis Q13–Q15</li><li>Sinon → parcours complet</li></ul><p style="font-size:15px;margin-top:6px">L’aperçu applique ces renvois : essayez-les.</p></div>
 <div class="fbox"><p class="ftag">En chiffres</p><p style="font-size:16px"><b>15</b> questions · <b>43</b> unités de réponse · <b>8 à 10</b> minutes · étudiants de première année · loi 09-08</p><a class="flink" href="https://docs.google.com/forms/d/e/1FAIpQLSeCijEkcEScY4m9ktbi5aMRDbPNpQRGnIceI2HeVd6TnAJkXQ/viewform" target="_blank" rel="noopener">Ouvrir le formulaire réel ↗</a></div>
@@ -1038,6 +1054,11 @@ document.getElementById('pmHost').addEventListener('click',e=>{if(e.target.close
 /* Cases à cocher mémorisées */
 document.querySelectorAll('.ck input').forEach(i=>{try{i.checked=localStorage.getItem('ime-'+i.id)==='1';}catch(e){}i.addEventListener('change',()=>{try{localStorage.setItem('ime-'+i.id,i.checked?'1':'0');}catch(e){}});});
 
+/* Questionnaire : téléphone → tablette */
+{const fph=document.getElementById('fphone'),fwr=fph.closest('.fwrap');
+fph.addEventListener('click',e=>{if(!fwr.classList.contains('tab')){e.preventDefault();e.stopPropagation();fwr.classList.add('tab');}},true);
+document.getElementById('tabx').addEventListener('click',e=>{e.stopPropagation();fwr.classList.remove('tab');});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&fwr.classList.contains('tab')){fwr.classList.remove('tab');e.stopImmediatePropagation();}},true);}
 /* Touche artistique : lettres, cadres, poussière */
 const lettrer=h=>{if(h.children.length)return;let k=0;h.innerHTML=h.textContent.split(/(\s+)/).map(w=>/^\s+$/.test(w)?w:'<span class="m">'+[...w].map(c=>'<span class="l" style="--k:'+(k++)+'">'+c+'</span>').join('')+'</span>').join('');};
 document.querySelectorAll('.slide h2:not(#probW),.cov h1').forEach(lettrer);
@@ -1052,7 +1073,7 @@ if(!R)requestAnimationFrame(draw);};draw();}
 const stage=document.getElementById('stage'),slides=[...document.querySelectorAll('.slide')];let cur=0;
 const scale=()=>{const s=Math.min(innerWidth/1600,innerHeight/900);stage.style.transform='scale('+s+')';};
 function countUp(s){s.querySelectorAll('[data-count]').forEach(el=>{const t=+el.dataset.count,t0=performance.now();const step=n=>{const k=Math.min(1,(n-t0)/1300);el.textContent=Math.round(t*(1-Math.pow(1-k,3))).toLocaleString('fr-FR');if(k<1)requestAnimationFrame(step);};requestAnimationFrame(step);});}
-function show(i){closePm();i=Math.max(0,Math.min(slides.length-1,i));slides.forEach((s,k)=>{s.classList.toggle('active',k===i);s.classList.remove('play');});cur=i;const s=slides[i];void s.offsetWidth;s.classList.add('play');countUp(s);
+function show(i){closePm();document.querySelectorAll('.fwrap.tab').forEach(x=>x.classList.remove('tab'));i=Math.max(0,Math.min(slides.length-1,i));slides.forEach((s,k)=>{s.classList.toggle('active',k===i);s.classList.remove('play');});cur=i;const s=slides[i];void s.offsetWidth;s.classList.add('play');countUp(s);
 if(s.id==='cadre')placeNoyau();
 document.getElementById('count').textContent=(i+1)+' / '+slides.length;document.getElementById('progress').style.width=((i+1)/slides.length*100)+'%';try{history.replaceState(null,'','#'+s.id);}catch(e){}}
 const go=id=>{const k=slides.findIndex(s=>s.id===id);if(k>=0)show(k);};
